@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Relief Goods Allocation &amp; Dispatch System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">
+        <div class="brand-badge">DR</div>
+        <div>
+          <h1>Relief Allocation &amp; Dispatch</h1>
+          <p class="subtitle">Physical Disaster Relief Inventory &amp; FEFO Waybill System</p>
+        </div>
+      </div>
+
+      <div id="login-alert" class="alert hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack" autocomplete="off">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" placeholder="e.g., coord1 or admin" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" placeholder="Enter password" required />
+        </div>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <div class="demo-creds">
+        <div class="demo-creds-title">Seeded Evaluation Accounts</div>
+        <div class="demo-creds-grid">
+          <button type="button" class="cred-chip" data-user="coord1" data-pass="Coord@123">
+            <strong>Coordinator</strong>
+            <span>coord1 / Coord@123</span>
+          </button>
+          <button type="button" class="cred-chip" data-user="admin" data-pass="Admin@123">
+            <strong>Administrator</strong>
+            <span>admin / Admin@123</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar no-print">
+      <div class="sidebar-header">
+        <div class="brand-badge sm">DR</div>
+        <div>
+          <div class="sidebar-title">Relief Dispatch</div>
+          <div class="sidebar-sub">CS 213 — Relief Goods Only</div>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="user-name" id="sidebar-user-name">—</div>
+        <div class="user-meta">
+          <span id="sidebar-username">@user</span>
+          <span id="sidebar-role-badge" class="pill">—</span>
+        </div>
+      </div>
+
+      <nav id="sidebar-nav" class="nav-list" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="rbac-probe-btn" class="btn btn-outline-light btn-sm btn-full"
+                title="Demonstrates live server-side HTTP 403 Forbidden RBAC enforcement">
+          Test Server RBAC (403)
+        </button>
+        <button type="button" id="logout-btn" class="btn btn-danger-soft btn-sm btn-full">
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" id="mobile-nav-toggle" class="btn btn-ghost btn-sm mobile-only" aria-label="Toggle Menu">
+            Menu
+          </button>
+          <div>
+            <h2 id="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="topbar-sub"></p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="db-status-pill" class="pill pill-success">PostgreSQL Live</span>
+        </div>
+      </header>
+
+      <div id="global-alert" class="alert-banner hidden no-print" role="alert"></div>
+
+      <main id="view-root" class="view-root"></main>
+    </div>
+  </div>
+
+  <!-- REUSABLE MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" id="modal-close" class="btn btn-ghost btn-sm" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

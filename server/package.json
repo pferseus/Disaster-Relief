@@ -1,0 +1,21 @@
+{
+  "name": "disaster-relief-server",
+  "version": "1.0.0",
+  "description": "CS 213 SA 3 Disaster Relief Goods Allocation & Dispatch System — Raw SQL Express Backend (No ORMs)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "qa": "node ../scripts/run_qa_tests.js",
+    "test:concurrency": "node ../scripts/test_concurrency.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}
