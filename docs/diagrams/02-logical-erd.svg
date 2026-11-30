@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" role="img" aria-labelledby="title desc">
+  <title id="title">Logical ERD — Disaster Relief Goods Allocation and Dispatch System (3NF)</title>
+  <desc id="desc">Crow's Foot Logical Entity-Relationship Diagram in Third Normal Form showing all 8 relations, primary keys, foreign keys, unique keys, required/optional markers, and associative entity Dispatch_Item.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 20px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Inter, Arial, sans-serif; fill: #475569; }
+      .box { fill: #ffffff; stroke: #1e3a5f; stroke-width: 1.6; rx: 6; }
+      .box-assoc { fill: #f0fdf4; stroke: #0f766e; stroke-width: 1.8; rx: 6; }
+      .head { fill: #0f2942; }
+      .head-assoc { fill: #0f766e; }
+      .ename { font: 700 13.5px "Segoe UI", Inter, Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+      .sub-tag { font: 600 10px "Segoe UI", Inter, Arial, sans-serif; fill: #ccfbf1; text-anchor: middle; }
+      .attr { font: 400 11.5px "Consolas", "JetBrains Mono", monospace; fill: #1e293b; }
+      .key-pk { font: 700 10.5px "Consolas", monospace; fill: #b45309; }
+      .key-fk { font: 700 10.5px "Consolas", monospace; fill: #0369a1; }
+      .key-uk { font: 700 10.5px "Consolas", monospace; fill: #6d28d9; }
+      .req { font: 700 11px "Consolas", monospace; fill: #b91c1c; }
+      .opt { font: 600 11px "Consolas", monospace; fill: #64748b; }
+      .divider { stroke: #cbd5e1; stroke-width: 1; }
+      .conn { fill: none; stroke: #334155; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .sym { fill: none; stroke: #0f172a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .sym-fill { fill: #ffffff; stroke: #0f172a; stroke-width: 1.7; }
+      .rel-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .rel-text { font: 600 11px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .legend-title { font: 700 12.5px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .legend-text { font: 400 11px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1240" height="900"/>
+
+  <!-- Title -->
+  <text class="title" x="36" y="36">2. Logical ERD — Crow's Foot Notation (Third Normal Form / 3NF)</text>
+  <text class="subtitle" x="36" y="58">8 Normalized Relations, Keys (PK / FK / UK), Attribute Nullability (* Required / o Optional), and Associative Resolution (Dispatch_Item)</text>
+
+  <!-- ==================== CONNECTORS & CROW'S FOOT ==================== -->
+  <!-- 1. Category (270,150) to Relief_Good (345,150) -->
+  <path class="conn" d="M 270 150 L 345 150"/>
+  <line class="sym" x1="279" y1="143" x2="279" y2="157"/>
+  <line class="sym" x1="284" y1="143" x2="284" y2="157"/>
+  <line class="sym" x1="345" y1="150" x2="334" y2="143"/>
+  <line class="sym" x1="345" y1="150" x2="334" y2="157"/>
+  <circle class="sym-fill" cx="328" cy="150" r="4"/>
+  <rect class="rel-pill" x="282" y="122" width="52" height="17"/>
+  <text class="rel-text" x="308" y="134">groups</text>
+
+  <!-- 2. Relief_Good (605,190) to Stock_Batch (680,190) -->
+  <path class="conn" d="M 605 190 L 680 190"/>
+  <line class="sym" x1="614" y1="183" x2="614" y2="197"/>
+  <line class="sym" x1="619" y1="183" x2="619" y2="197"/>
+  <line class="sym" x1="680" y1="190" x2="669" y2="183"/>
+  <line class="sym" x1="680" y1="190" x2="669" y2="197"/>
+  <circle class="sym-fill" cx="663" cy="190" r="4"/>
+  <rect class="rel-pill" x="615" y="162" width="56" height="17"/>
+  <text class="rel-text" x="643" y="174">batches</text>
+
+  <!-- 3. Stock_Batch (940,210) to Dispatch_Item (1005,210) -->
+  <path class="conn" d="M 940 210 L 1005 210"/>
+  <line class="sym" x1="949" y1="203" x2="949" y2="217"/>
+  <line class="sym" x1="954" y1="203" x2="954" y2="217"/>
+  <line class="sym" x1="1005" y1="210" x2="994" y2="203"/>
+  <line class="sym" x1="1005" y1="210" x2="994" y2="217"/>
+  <circle class="sym-fill" cx="988" cy="210" r="4"/>
+  <rect class="rel-pill" x="945" y="182" width="56" height="17"/>
+  <text class="rel-text" x="973" y="194">supplies</text>
+
+  <!-- 4. Dispatch (550,440) to Dispatch_Item (1110,295) -->
+  <path class="conn" d="M 550 440 L 550 385 L 1110 385 L 1110 295"/>
+  <!-- || at Dispatch top (550,440) -->
+  <line class="sym" x1="543" y1="431" x2="557" y2="431"/>
+  <line class="sym" x1="543" y1="426" x2="557" y2="426"/>
+  <!-- }| at Dispatch_Item bottom (1110,295) -->
+  <line class="sym" x1="1110" y1="295" x2="1103" y2="306"/>
+  <line class="sym" x1="1110" y1="295" x2="1117" y2="306"/>
+  <line class="sym" x1="1103" y1="310" x2="1117" y2="310"/>
+  <rect class="rel-pill" x="785" y="375" width="90" height="19"/>
+  <text class="rel-text" x="830" y="388">contains lines</text>
+
+  <!-- 5. User (280,545) to Dispatch (420,545) -->
+  <path class="conn" d="M 280 545 L 420 545"/>
+  <line class="sym" x1="289" y1="538" x2="289" y2="552"/>
+  <line class="sym" x1="294" y1="538" x2="294" y2="552"/>
+  <line class="sym" x1="420" y1="545" x2="409" y2="538"/>
+  <line class="sym" x1="420" y1="545" x2="409" y2="552"/>
+  <circle class="sym-fill" cx="403" cy="545" r="4"/>
+  <rect class="rel-pill" x="307" y="520" width="86" height="19"/>
+  <text class="rel-text" x="350" y="533">dispatches</text>
+
+  <!-- 6. Municipality (820,545) to Dispatch (680,545) -->
+  <path class="conn" d="M 820 545 L 680 545"/>
+  <line class="sym" x1="811" y1="538" x2="811" y2="552"/>
+  <line class="sym" x1="806" y1="538" x2="806" y2="552"/>
+  <line class="sym" x1="680" y1="545" x2="691" y2="538"/>
+  <line class="sym" x1="680" y1="545" x2="691" y2="552"/>
+  <circle class="sym-fill" cx="697" cy="545" r="4"/>
+  <rect class="rel-pill" x="716" y="520" width="68" height="19"/>
+  <text class="rel-text" x="750" y="533">receives</text>
+
+  <!-- 7. User (160,645) to Audit_Log (160,705) -->
+  <path class="conn" d="M 160 645 L 160 705"/>
+  <line class="sym" x1="153" y1="654" x2="167" y2="654"/>
+  <line class="sym" x1="153" y1="659" x2="167" y2="659"/>
+  <line class="sym" x1="160" y1="705" x2="153" y2="694"/>
+  <line class="sym" x1="160" y1="705" x2="167" y2="694"/>
+  <circle class="sym-fill" cx="160" cy="688" r="4"/>
+  <rect class="rel-pill" x="174" y="665" width="70" height="19"/>
+  <text class="rel-text" x="209" y="678">generates</text>
+
+  <!-- ==================== ENTITIES (ROW 1) ==================== -->
+  <!-- Category -->
+  <g transform="translate(40,95)">
+    <rect class="box" width="230" height="120"/>
+    <path class="head" d="M 6 0 H 224 Q 230 0 230 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="115" y="20">Category</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">category_id</text>
+    <line class="divider" x1="0" y1="62" x2="230" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">category_name</text>
+    <text class="opt" x="34" y="102">o</text><text class="attr" x="48" y="102">description</text>
+  </g>
+
+  <!-- Relief_Good -->
+  <g transform="translate(345,85)">
+    <rect class="box" width="260" height="225"/>
+    <path class="head" d="M 6 0 H 254 Q 260 0 260 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="130" y="20">Relief_Good</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">good_id</text>
+    <line class="divider" x1="0" y1="62" x2="260" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">item_code</text>
+    <text class="req" x="34" y="102">*</text><text class="attr" x="48" y="102">item_name</text>
+    <text class="key-fk" x="12" y="122">FK</text><text class="req" x="34" y="122">*</text><text class="attr" x="48" y="122">category_id</text>
+    <text class="req" x="34" y="142">*</text><text class="attr" x="48" y="142">unit_of_measure</text>
+    <text class="req" x="34" y="162">*</text><text class="attr" x="48" y="162">is_perishable</text>
+    <text class="req" x="34" y="182">*</text><text class="attr" x="48" y="182">min_reorder_threshold</text>
+    <text class="req" x="34" y="202">*</text><text class="attr" x="48" y="202">status</text>
+  </g>
+
+  <!-- Stock_Batch -->
+  <g transform="translate(680,85)">
+    <rect class="box" width="260" height="245"/>
+    <path class="head" d="M 6 0 H 254 Q 260 0 260 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="130" y="20">Stock_Batch</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">batch_id</text>
+    <line class="divider" x1="0" y1="62" x2="260" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">batch_code</text>
+    <text class="key-fk" x="12" y="102">FK</text><text class="req" x="34" y="102">*</text><text class="attr" x="48" y="102">good_id</text>
+    <text class="req" x="34" y="122">*</text><text class="attr" x="48" y="122">warehouse_hub</text>
+    <text class="req" x="34" y="142">*</text><text class="attr" x="48" y="142">qty_received</text>
+    <text class="req" x="34" y="162">*</text><text class="attr" x="48" y="162">qty_available</text>
+    <text class="opt" x="34" y="182">o</text><text class="attr" x="48" y="182">expiry_date</text>
+    <text class="req" x="34" y="202">*</text><text class="attr" x="48" y="202">received_at</text>
+    <text class="req" x="34" y="222">*</text><text class="attr" x="48" y="222">status</text>
+  </g>
+
+  <!-- Dispatch_Item (Associative Entity) -->
+  <g transform="translate(1005,130)">
+    <rect class="box-assoc" width="210" height="165"/>
+    <path class="head-assoc" d="M 6 0 H 204 Q 210 0 210 6 V 42 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="sub-tag" x="105" y="14">ASSOCIATIVE ENTITY (M:N)</text>
+    <text class="ename" x="105" y="33">Dispatch_Item</text>
+    <text class="key-pk" x="12" y="64">PK</text><text class="req" x="34" y="64">*</text><text class="attr" x="48" y="64">dispatch_item_id</text>
+    <line class="divider" x1="0" y1="74" x2="210" y2="74"/>
+    <text class="key-fk" x="8" y="96">FK,UK1</text><text class="req" x="54" y="96">*</text><text class="attr" x="66" y="96">dispatch_id</text>
+    <text class="key-fk" x="8" y="118">FK,UK1</text><text class="req" x="54" y="118">*</text><text class="attr" x="66" y="118">batch_id</text>
+    <text class="req" x="54" y="140">*</text><text class="attr" x="66" y="140">qty_dispatched</text>
+  </g>
+
+  <!-- ==================== ENTITIES (ROW 2 & 3) ==================== -->
+  <!-- User -->
+  <g transform="translate(40,440)">
+    <rect class="box" width="240" height="205"/>
+    <path class="head" d="M 6 0 H 234 Q 240 0 240 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="120" y="20">User</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">user_id</text>
+    <line class="divider" x1="0" y1="62" x2="240" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">username</text>
+    <text class="req" x="34" y="102">*</text><text class="attr" x="48" y="102">password_hash</text>
+    <text class="req" x="34" y="122">*</text><text class="attr" x="48" y="122">full_name</text>
+    <text class="req" x="34" y="142">*</text><text class="attr" x="48" y="142">role</text>
+    <text class="req" x="34" y="162">*</text><text class="attr" x="48" y="162">is_active</text>
+    <text class="req" x="34" y="182">*</text><text class="attr" x="48" y="182">created_at</text>
+  </g>
+
+  <!-- Dispatch -->
+  <g transform="translate(420,440)">
+    <rect class="box" width="260" height="205"/>
+    <path class="head" d="M 6 0 H 254 Q 260 0 260 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="130" y="20">Dispatch</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">dispatch_id</text>
+    <line class="divider" x1="0" y1="62" x2="260" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">waybill_code</text>
+    <text class="key-fk" x="12" y="102">FK</text><text class="req" x="34" y="102">*</text><text class="attr" x="48" y="102">municipality_id</text>
+    <text class="key-fk" x="12" y="122">FK</text><text class="req" x="34" y="122">*</text><text class="attr" x="48" y="122">dispatched_by</text>
+    <text class="req" x="34" y="142">*</text><text class="attr" x="48" y="142">dispatch_date</text>
+    <text class="req" x="34" y="162">*</text><text class="attr" x="48" y="162">status</text>
+    <text class="opt" x="34" y="182">o</text><text class="attr" x="48" y="182">remarks</text>
+  </g>
+
+  <!-- Municipality -->
+  <g transform="translate(820,440)">
+    <rect class="box" width="260" height="205"/>
+    <path class="head" d="M 6 0 H 254 Q 260 0 260 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="130" y="20">Municipality</text>
+    <text class="key-pk" x="12" y="52">PK</text><text class="req" x="34" y="52">*</text><text class="attr" x="48" y="52">municipality_id</text>
+    <line class="divider" x1="0" y1="62" x2="260" y2="62"/>
+    <text class="key-uk" x="12" y="82">UK</text><text class="req" x="34" y="82">*</text><text class="attr" x="48" y="82">muni_code</text>
+    <text class="req" x="34" y="102">*</text><text class="attr" x="48" y="102">municipality_name</text>
+    <text class="req" x="34" y="122">*</text><text class="attr" x="48" y="122">province</text>
+    <text class="req" x="34" y="142">*</text><text class="attr" x="48" y="142">min_relief_quota</text>
+    <text class="req" x="34" y="162">*</text><text class="attr" x="48" y="162">priority_level</text>
+    <text class="req" x="34" y="182">*</text><text class="attr" x="48" y="182">is_active</text>
+  </g>
+
+  <!-- Audit_Log -->
+  <g transform="translate(40,705)">
+    <rect class="box" width="240" height="170"/>
+    <path class="head" d="M 6 0 H 234 Q 240 0 240 6 V 30 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="ename" x="120" y="20">Audit_Log</text>
+    <text class="key-pk" x="12" y="50">PK</text><text class="req" x="34" y="50">*</text><text class="attr" x="48" y="50">log_id</text>
+    <line class="divider" x1="0" y1="58" x2="240" y2="58"/>
+    <text class="key-fk" x="12" y="76">FK</text><text class="req" x="34" y="76">*</text><text class="attr" x="48" y="76">user_id</text>
+    <text class="req" x="34" y="94">*</text><text class="attr" x="48" y="94">action_type</text>
+    <text class="req" x="34" y="112">*</text><text class="attr" x="48" y="112">target_table</text>
+    <text class="req" x="34" y="130">*</text><text class="attr" x="48" y="130">target_id</text>
+    <text class="opt" x="34" y="148">o</text><text class="attr" x="48" y="148">details</text>
+    <text class="req" x="34" y="166">*</text><text class="attr" x="48" y="166">created_at</text>
+  </g>
+
+  <!-- ==================== LEGEND ==================== -->
+  <g transform="translate(420,705)">
+    <rect class="legend-box" width="795" height="170"/>
+    <text class="legend-title" x="20" y="26">Logical ERD Legend &amp; Normalization Summary (3NF)</text>
+
+    <text class="key-pk" x="20" y="54">PK</text><text class="legend-text" x="48" y="54">Primary Key (Entity Identifier)</text>
+    <text class="key-fk" x="20" y="76">FK</text><text class="legend-text" x="48" y="76">Foreign Key (Referential Integrity Link)</text>
+    <text class="key-uk" x="20" y="98">UK</text><text class="legend-text" x="48" y="98">Unique Candidate Key (UK1 = Composite Pair)</text>
+    <text class="req" x="22" y="120">*</text><text class="legend-text" x="48" y="120">Mandatory / Required Attribute</text>
+    <text class="opt" x="22" y="142">o</text><text class="legend-text" x="48" y="142">Optional Attribute (May be NULL)</text>
+
+    <!-- Crow's foot column -->
+    <line class="conn" x1="360" y1="50" x2="404" y2="50"/>
+    <line class="sym" x1="392" y1="43" x2="392" y2="57"/><line class="sym" x1="397" y1="43" x2="397" y2="57"/>
+    <text class="legend-text" x="416" y="54">One and only one (1..1)</text>
+
+    <line class="conn" x1="360" y1="76" x2="404" y2="76"/>
+    <line class="sym" x1="404" y1="76" x2="393" y2="69"/><line class="sym" x1="404" y1="76" x2="393" y2="83"/>
+    <line class="sym" x1="389" y1="69" x2="389" y2="83"/>
+    <text class="legend-text" x="416" y="80">One or many (1..*)</text>
+
+    <line class="conn" x1="360" y1="102" x2="404" y2="102"/>
+    <line class="sym" x1="404" y1="102" x2="393" y2="95"/><line class="sym" x1="404" y1="102" x2="393" y2="109"/>
+    <circle class="sym-fill" cx="387" cy="102" r="4"/>
+    <text class="legend-text" x="416" y="106">Zero or many (0..*)</text>
+
+    <rect x="360" y="124" width="18" height="14" rx="3" fill="#0f766e"/>
+    <text class="legend-text" x="388" y="135">Associative Entity (Dispatch_Item resolves M:N)</text>
+    <text class="legend-text" x="360" y="155">All relations satisfy 1NF, 2NF, and 3NF (no repeating groups or transitive dependencies).</text>
+  </g>
+</svg>

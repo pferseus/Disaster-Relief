@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" width="1440" height="1080" role="img" aria-labelledby="title desc">
+  <title id="title">Physical ERD — PostgreSQL 14+ Schema (schema.sql)</title>
+  <desc id="desc">Crow's Foot Physical ERD using UML table stereotypes matching database/schema.sql verbatim: 8 tables, SQL data types, nullability, defaults, CHECK/UNIQUE constraints, ON DELETE actions, and 6 indexes.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 21px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Inter, Arial, sans-serif; fill: #475569; }
+      .tbl { fill: #ffffff; stroke: #0f2942; stroke-width: 1.6; rx: 6; }
+      .tbl-assoc { fill: #ffffff; stroke: #0f766e; stroke-width: 1.8; rx: 6; }
+      .thead { fill: #0f2942; }
+      .thead-assoc { fill: #0f766e; }
+      .stereo { font: 600 10px "Consolas", monospace; fill: #bae6fd; text-anchor: middle; }
+      .tname { font: 700 14px "Consolas", "JetBrains Mono", monospace; fill: #ffffff; text-anchor: middle; }
+      .col { font: 400 10.6px "Consolas", "JetBrains Mono", monospace; fill: #0f172a; }
+      .type { font: 400 10.2px "Consolas", "JetBrains Mono", monospace; fill: #475569; }
+      .pk { font: 700 10px "Consolas", monospace; fill: #b45309; }
+      .fk { font: 700 10px "Consolas", monospace; fill: #0369a1; }
+      .uq { font: 700 10px "Consolas", monospace; fill: #6d28d9; }
+      .cfoot { font: 400 9.6px "Consolas", monospace; fill: #334155; }
+      .cfoot-h { font: 700 10px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .div { stroke: #cbd5e1; stroke-width: 1; }
+      .conn { fill: none; stroke: #334155; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .sym { fill: none; stroke: #0f172a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .sym-fill { fill: #ffffff; stroke: #0f172a; stroke-width: 1.7; }
+      .rtag { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 3; }
+      .rtxt { font: 600 9.5px "Consolas", monospace; fill: #334155; text-anchor: middle; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.3; rx: 8; }
+      .ptitle { font: 700 12.5px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .ptxt { font: 400 10.6px "Consolas", monospace; fill: #1e293b; }
+      .ltxt { font: 400 11px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1440" height="1080"/>
+
+  <!-- Header -->
+  <text class="title" x="32" y="36">3. Physical ERD — PostgreSQL 14+ (1:1 Match with database/schema.sql)</text>
+  <text class="subtitle" x="32" y="58">UML «table» Stereotypes, Exact Column Types &amp; Lengths, Nullability, Defaults, Foreign Key Actions, CHECK/UNIQUE Constraints &amp; Indexes</text>
+
+  <!-- ==================== CONNECTORS & CROW'S FOOT ==================== -->
+  <!-- 1. categories (290,175) to relief_goods (355,175) -->
+  <path class="conn" d="M 290 175 L 355 175"/>
+  <line class="sym" x1="299" y1="168" x2="299" y2="182"/><line class="sym" x1="304" y1="168" x2="304" y2="182"/>
+  <line class="sym" x1="355" y1="175" x2="344" y2="168"/><line class="sym" x1="355" y1="175" x2="344" y2="182"/>
+  <circle class="sym-fill" cx="338" cy="175" r="4"/>
+  <rect class="rtag" x="295" y="147" width="54" height="16"/><text class="rtxt" x="322" y="158">RESTRICT</text>
+
+  <!-- 2. relief_goods (695,215) to stock_batches (755,215) -->
+  <path class="conn" d="M 695 215 L 755 215"/>
+  <line class="sym" x1="704" y1="208" x2="704" y2="222"/><line class="sym" x1="709" y1="208" x2="709" y2="222"/>
+  <line class="sym" x1="755" y1="215" x2="744" y2="208"/><line class="sym" x1="755" y1="215" x2="744" y2="222"/>
+  <circle class="sym-fill" cx="738" cy="215" r="4"/>
+  <rect class="rtag" x="698" y="187" width="54" height="16"/><text class="rtxt" x="725" y="198">RESTRICT</text>
+
+  <!-- 3. stock_batches (1110,235) to dispatch_items (1165,235) -->
+  <path class="conn" d="M 1110 235 L 1165 235"/>
+  <line class="sym" x1="1119" y1="228" x2="1119" y2="242"/><line class="sym" x1="1124" y1="228" x2="1124" y2="242"/>
+  <line class="sym" x1="1165" y1="235" x2="1154" y2="228"/><line class="sym" x1="1165" y1="235" x2="1154" y2="242"/>
+  <circle class="sym-fill" cx="1148" cy="235" r="4"/>
+  <rect class="rtag" x="1110" y="207" width="54" height="16"/><text class="rtxt" x="1137" y="218">RESTRICT</text>
+
+  <!-- 4. dispatches top (605,465) to dispatch_items bottom (1290,375) -->
+  <path class="conn" d="M 605 465 L 605 426 L 1290 426 L 1290 375"/>
+  <line class="sym" x1="598" y1="456" x2="612" y2="456"/><line class="sym" x1="598" y1="451" x2="612" y2="451"/>
+  <line class="sym" x1="1290" y1="375" x2="1283" y2="386"/><line class="sym" x1="1290" y1="375" x2="1297" y2="386"/>
+  <line class="sym" x1="1283" y1="390" x2="1297" y2="390"/>
+  <rect class="rtag" x="900" y="416" width="110" height="18"/><text class="rtxt" x="955" y="428">ON DELETE CASCADE</text>
+
+  <!-- 5. users (355,585) to dispatches (435,585) -->
+  <path class="conn" d="M 355 585 L 435 585"/>
+  <line class="sym" x1="364" y1="578" x2="364" y2="592"/><line class="sym" x1="369" y1="578" x2="369" y2="592"/>
+  <line class="sym" x1="435" y1="585" x2="424" y2="578"/><line class="sym" x1="435" y1="585" x2="424" y2="592"/>
+  <circle class="sym-fill" cx="418" cy="585" r="4"/>
+  <rect class="rtag" x="368" y="558" width="54" height="16"/><text class="rtxt" x="395" y="569">RESTRICT</text>
+
+  <!-- 6. municipalities (860,585) to dispatches (775,585) -->
+  <path class="conn" d="M 860 585 L 775 585"/>
+  <line class="sym" x1="851" y1="578" x2="851" y2="592"/><line class="sym" x1="846" y1="578" x2="846" y2="592"/>
+  <line class="sym" x1="775" y1="585" x2="786" y2="578"/><line class="sym" x1="775" y1="585" x2="786" y2="592"/>
+  <circle class="sym-fill" cx="792" cy="585" r="4"/>
+  <rect class="rtag" x="790" y="558" width="54" height="16"/><text class="rtxt" x="817" y="569">RESTRICT</text>
+
+  <!-- 7. users bottom (192,720) to audit_logs top (192,775) -->
+  <path class="conn" d="M 192 720 L 192 775"/>
+  <line class="sym" x1="185" y1="729" x2="199" y2="729"/><line class="sym" x1="185" y1="734" x2="199" y2="734"/>
+  <line class="sym" x1="192" y1="775" x2="185" y2="764"/><line class="sym" x1="192" y1="775" x2="199" y2="764"/>
+  <circle class="sym-fill" cx="192" cy="758" r="4"/>
+  <rect class="rtag" x="206" y="738" width="54" height="16"/><text class="rtxt" x="233" y="749">RESTRICT</text>
+
+  <!-- ==================== TABLES (ROW 1) ==================== -->
+  <!-- 1. categories -->
+  <g transform="translate(30,90)">
+    <rect class="tbl" width="260" height="175"/>
+    <path class="thead" d="M 6 0 H 254 Q 260 0 260 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="130" y="14">«table»</text>
+    <text class="tname" x="130" y="31">categories</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">category_id</text><text class="type" x="135" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="260" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">category_name</text><text class="type" x="135" y="88">VARCHAR(50) NN</text>
+    <text class="col" x="30" y="106">description</text><text class="type" x="135" y="106">TEXT NULL</text>
+    <line class="div" x1="0" y1="122" x2="260" y2="122"/>
+    <text class="cfoot-h" x="10" y="138">Constraints:</text>
+    <text class="cfoot" x="10" y="154">UQ uq_categories_name (category_name)</text>
+  </g>
+
+  <!-- 2. relief_goods -->
+  <g transform="translate(355,85)">
+    <rect class="tbl" width="340" height="300"/>
+    <path class="thead" d="M 6 0 H 334 Q 340 0 340 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="170" y="14">«table»</text>
+    <text class="tname" x="170" y="31">relief_goods</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">good_id</text><text class="type" x="180" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="340" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">item_code</text><text class="type" x="180" y="88">VARCHAR(30) NN</text>
+    <text class="col" x="30" y="106">item_name</text><text class="type" x="180" y="106">VARCHAR(100) NN</text>
+    <text class="fk" x="10" y="124">FK</text><text class="col" x="30" y="124">category_id</text><text class="type" x="180" y="124">INTEGER NN</text>
+    <text class="col" x="30" y="142">unit_of_measure</text><text class="type" x="180" y="142">VARCHAR(20) NN</text>
+    <text class="col" x="30" y="160">is_perishable</text><text class="type" x="180" y="160">BOOLEAN NN DEF TRUE</text>
+    <text class="col" x="30" y="178">min_reorder_threshold</text><text class="type" x="180" y="178">INTEGER NN DEF 10</text>
+    <text class="col" x="30" y="196">status</text><text class="type" x="180" y="196">VARCHAR(20) NN DEF 'ACTIVE'</text>
+    <line class="div" x1="0" y1="210" x2="340" y2="210"/>
+    <text class="cfoot-h" x="10" y="226">Constraints:</text>
+    <text class="cfoot" x="10" y="242">UQ uq_relief_goods_item_code (item_code)</text>
+    <text class="cfoot" x="10" y="256">FK fk_relief_goods_category -> categories</text>
+    <text class="cfoot" x="10" y="270">CHK min_reorder_threshold &gt;= 0</text>
+    <text class="cfoot" x="10" y="284">CHK status IN ('ACTIVE', 'INACTIVE')</text>
+  </g>
+
+  <!-- 3. stock_batches -->
+  <g transform="translate(755,85)">
+    <rect class="tbl" width="355" height="320"/>
+    <path class="thead" d="M 6 0 H 349 Q 355 0 355 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="177" y="14">«table»</text>
+    <text class="tname" x="177" y="31">stock_batches</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">batch_id</text><text class="type" x="148" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="355" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">batch_code</text><text class="type" x="148" y="88">VARCHAR(50) NN</text>
+    <text class="fk" x="10" y="106">FK</text><text class="col" x="30" y="106">good_id</text><text class="type" x="148" y="106">INTEGER NN</text>
+    <text class="col" x="30" y="124">warehouse_hub</text><text class="type" x="148" y="124">VARCHAR(100) NN</text>
+    <text class="col" x="30" y="142">qty_received</text><text class="type" x="148" y="142">INTEGER NN</text>
+    <text class="col" x="30" y="160">qty_available</text><text class="type" x="148" y="160">INTEGER NN</text>
+    <text class="col" x="30" y="178">expiry_date</text><text class="type" x="148" y="178">DATE NULL</text>
+    <text class="col" x="30" y="196">received_at</text><text class="type" x="148" y="196">TIMESTAMP NN DEF NOW</text>
+    <text class="col" x="30" y="214">status</text><text class="type" x="148" y="214">VARCHAR(20) NN DEF 'ACTIVE'</text>
+    <line class="div" x1="0" y1="228" x2="355" y2="228"/>
+    <text class="cfoot-h" x="10" y="244">Constraints:</text>
+    <text class="cfoot" x="10" y="260">UQ uq_stock_batches_batch_code (batch_code)</text>
+    <text class="cfoot" x="10" y="274">FK fk_stock_batches_good -> relief_goods</text>
+    <text class="cfoot" x="10" y="288">CHK qty_received &gt; 0; 0 &lt;= qty_avail &lt;= qty_rcvd</text>
+    <text class="cfoot" x="10" y="302">CHK status IN ('ACTIVE','EXPIRED','DEPLETED')</text>
+  </g>
+
+  <!-- 4. dispatch_items -->
+  <g transform="translate(1165,120)">
+    <rect class="tbl-assoc" width="250" height="255"/>
+    <path class="thead-assoc" d="M 6 0 H 244 Q 250 0 250 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="125" y="14">«table»</text>
+    <text class="tname" x="125" y="31">dispatch_items</text>
+    <text class="pk" x="8" y="60">PK</text><text class="col" x="30" y="60">dispatch_item_id</text><text class="type" x="150" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="250" y2="70"/>
+    <text class="fk" x="6" y="88">FK,UQ</text><text class="col" x="42" y="88">dispatch_id</text><text class="type" x="150" y="88">INTEGER NN</text>
+    <text class="fk" x="6" y="106">FK,UQ</text><text class="col" x="42" y="106">batch_id</text><text class="type" x="150" y="106">INTEGER NN</text>
+    <text class="col" x="42" y="124">qty_dispatched</text><text class="type" x="150" y="124">INTEGER NN</text>
+    <line class="div" x1="0" y1="142" x2="250" y2="142"/>
+    <text class="cfoot-h" x="10" y="158">Constraints:</text>
+    <text class="cfoot" x="10" y="174">FK dispatch_id -> dispatches</text>
+    <text class="cfoot" x="10" y="188">   (ON DELETE CASCADE)</text>
+    <text class="cfoot" x="10" y="204">FK batch_id -> stock_batches</text>
+    <text class="cfoot" x="10" y="220">UQ uq_dispatch_items_pair</text>
+    <text class="cfoot" x="10" y="234">   (dispatch_id, batch_id)</text>
+    <text class="cfoot" x="10" y="248">CHK qty_dispatched &gt; 0</text>
+  </g>
+
+  <!-- ==================== TABLES (ROW 2) ==================== -->
+  <!-- 5. users -->
+  <g transform="translate(30,465)">
+    <rect class="tbl" width="325" height="255"/>
+    <path class="thead" d="M 6 0 H 319 Q 325 0 325 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="162" y="14">«table»</text>
+    <text class="tname" x="162" y="31">users</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">user_id</text><text class="type" x="140" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="325" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">username</text><text class="type" x="140" y="88">VARCHAR(50) NN</text>
+    <text class="col" x="30" y="106">password_hash</text><text class="type" x="140" y="106">VARCHAR(255) NN</text>
+    <text class="col" x="30" y="124">full_name</text><text class="type" x="140" y="124">VARCHAR(100) NN</text>
+    <text class="col" x="30" y="142">role</text><text class="type" x="140" y="142">VARCHAR(20) NN</text>
+    <text class="col" x="30" y="160">is_active</text><text class="type" x="140" y="160">BOOLEAN NN DEF TRUE</text>
+    <text class="col" x="30" y="178">created_at</text><text class="type" x="140" y="178">TIMESTAMP NN DEF NOW</text>
+    <line class="div" x1="0" y1="194" x2="325" y2="194"/>
+    <text class="cfoot-h" x="10" y="210">Constraints:</text>
+    <text class="cfoot" x="10" y="226">UQ uq_users_username (username)</text>
+    <text class="cfoot" x="10" y="242">CHK role IN ('ADMIN', 'COORDINATOR')</text>
+  </g>
+
+  <!-- 6. dispatches -->
+  <g transform="translate(435,465)">
+    <rect class="tbl" width="340" height="255"/>
+    <path class="thead" d="M 6 0 H 334 Q 340 0 340 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="170" y="14">«table»</text>
+    <text class="tname" x="170" y="31">dispatches</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">dispatch_id</text><text class="type" x="150" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="340" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">waybill_code</text><text class="type" x="150" y="88">VARCHAR(50) NN</text>
+    <text class="fk" x="10" y="106">FK</text><text class="col" x="30" y="106">municipality_id</text><text class="type" x="150" y="106">INTEGER NN</text>
+    <text class="fk" x="10" y="124">FK</text><text class="col" x="30" y="124">dispatched_by</text><text class="type" x="150" y="124">INTEGER NN</text>
+    <text class="col" x="30" y="142">dispatch_date</text><text class="type" x="150" y="142">TIMESTAMP NN DEF NOW</text>
+    <text class="col" x="30" y="160">status</text><text class="type" x="150" y="160">VARCHAR(20) NN</text>
+    <text class="col" x="30" y="178">remarks</text><text class="type" x="150" y="178">TEXT NULL</text>
+    <line class="div" x1="0" y1="194" x2="340" y2="194"/>
+    <text class="cfoot-h" x="10" y="210">Constraints:</text>
+    <text class="cfoot" x="10" y="226">UQ uq_dispatches_waybill_code (waybill_code)</text>
+    <text class="cfoot" x="10" y="240">FK municipality_id, dispatched_by (RESTRICT)</text>
+    <text class="cfoot" x="10" y="252">CHK status IN ('DRAFT','POSTED','CANCELLED')</text>
+  </g>
+
+  <!-- 7. municipalities -->
+  <g transform="translate(860,465)">
+    <rect class="tbl" width="355" height="255"/>
+    <path class="thead" d="M 6 0 H 349 Q 355 0 355 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="177" y="14">«table»</text>
+    <text class="tname" x="177" y="31">municipalities</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">municipality_id</text><text class="type" x="158" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="355" y2="70"/>
+    <text class="uq" x="10" y="88">UQ</text><text class="col" x="30" y="88">muni_code</text><text class="type" x="158" y="88">VARCHAR(20) NN</text>
+    <text class="col" x="30" y="106">municipality_name</text><text class="type" x="158" y="106">VARCHAR(100) NN</text>
+    <text class="col" x="30" y="124">province</text><text class="type" x="158" y="124">VARCHAR(100) NN</text>
+    <text class="col" x="30" y="142">min_relief_quota</text><text class="type" x="158" y="142">INTEGER NN</text>
+    <text class="col" x="30" y="160">priority_level</text><text class="type" x="158" y="160">VARCHAR(20) NN DEF 'NORMAL'</text>
+    <text class="col" x="30" y="178">is_active</text><text class="type" x="158" y="178">BOOLEAN NN DEF TRUE</text>
+    <line class="div" x1="0" y1="194" x2="355" y2="194"/>
+    <text class="cfoot-h" x="10" y="210">Constraints:</text>
+    <text class="cfoot" x="10" y="226">UQ uq_municipalities_muni_code (muni_code)</text>
+    <text class="cfoot" x="10" y="240">CHK min_relief_quota &gt;= 0</text>
+    <text class="cfoot" x="10" y="252">CHK priority IN ('LOW','NORMAL','HIGH','CRITICAL')</text>
+  </g>
+
+  <!-- ==================== TABLE (ROW 3) ==================== -->
+  <!-- 8. audit_logs -->
+  <g transform="translate(30,775)">
+    <rect class="tbl" width="325" height="270"/>
+    <path class="thead" d="M 6 0 H 319 Q 325 0 325 6 V 40 H 0 V 6 Q 0 0 6 0 Z"/>
+    <text class="stereo" x="162" y="14">«table»</text>
+    <text class="tname" x="162" y="31">audit_logs</text>
+    <text class="pk" x="10" y="60">PK</text><text class="col" x="30" y="60">log_id</text><text class="type" x="140" y="60">SERIAL NN</text>
+    <line class="div" x1="0" y1="70" x2="325" y2="70"/>
+    <text class="fk" x="10" y="88">FK</text><text class="col" x="30" y="88">user_id</text><text class="type" x="140" y="88">INTEGER NN</text>
+    <text class="col" x="30" y="106">action_type</text><text class="type" x="140" y="106">VARCHAR(50) NN</text>
+    <text class="col" x="30" y="124">target_table</text><text class="type" x="140" y="124">VARCHAR(50) NN</text>
+    <text class="col" x="30" y="142">target_id</text><text class="type" x="140" y="142">INTEGER NN</text>
+    <text class="col" x="30" y="160">details</text><text class="type" x="140" y="160">TEXT NULL</text>
+    <text class="col" x="30" y="178">created_at</text><text class="type" x="140" y="178">TIMESTAMP NN DEF NOW</text>
+    <line class="div" x1="0" y1="194" x2="325" y2="194"/>
+    <text class="cfoot-h" x="10" y="210">Constraints &amp; Privileges:</text>
+    <text class="cfoot" x="10" y="226">FK fk_audit_logs_user -> users (RESTRICT)</text>
+    <text class="cfoot" x="10" y="240">CHK chk_audit_logs_target (target_id &gt; 0)</text>
+    <text class="cfoot" x="10" y="254">Append-only for relief_app_user (SELECT, INSERT)</text>
+  </g>
+
+  <!-- ==================== INDEXES & LEGEND PANEL ==================== -->
+  <g transform="translate(435,775)">
+    <rect class="panel" width="980" height="270"/>
+    <text class="ptitle" x="20" y="26">Physical Indexes «index» (database/schema.sql)</text>
+    <text class="ptxt" x="20" y="52">1. idx_stock_batches_fefo      ON stock_batches(good_id, expiry_date ASC NULLS LAST) WHERE status = 'ACTIVE'</text>
+    <text class="ptxt" x="20" y="72">2. idx_dispatches_reporting    ON dispatches(dispatch_date, status, municipality_id)</text>
+    <text class="ptxt" x="20" y="92">3. idx_relief_goods_category   ON relief_goods(category_id)</text>
+    <text class="ptxt" x="20" y="112">4. idx_dispatch_items_dispatch ON dispatch_items(dispatch_id)</text>
+    <text class="ptxt" x="20" y="132">5. idx_dispatch_items_batch    ON dispatch_items(batch_id)</text>
+    <text class="ptxt" x="20" y="152">6. idx_audit_logs_user_created ON audit_logs(user_id, created_at DESC)</text>
+
+    <line class="div" x1="20" y1="172" x2="960" y2="172"/>
+    <text class="ptitle" x="20" y="194">UML &amp; Crow's Foot Physical Legend</text>
+    <text class="pk" x="20" y="218">PK</text><text class="ltxt" x="44" y="218">Primary Key (SERIAL)</text>
+    <text class="fk" x="20" y="238">FK</text><text class="ltxt" x="44" y="238">Foreign Key</text>
+    <text class="uq" x="20" y="258">UQ</text><text class="ltxt" x="44" y="258">UNIQUE Constraint</text>
+
+    <text class="ltxt" x="240" y="218"><tspan font-weight="700">NN</tspan> = NOT NULL   |   <tspan font-weight="700">DEF</tspan> = DEFAULT</text>
+    <text class="ltxt" x="240" y="238"><tspan font-weight="700">CHK</tspan> = CHECK Constraint   |   <tspan font-weight="700">NOW</tspan> = CURRENT_TIMESTAMP</text>
+    <text class="ltxt" x="240" y="258"><tspan font-weight="700">«table»</tspan> = PostgreSQL Relational Table</text>
+
+    <!-- Crow's foot mini legend -->
+    <line class="conn" x1="650" y1="214" x2="694" y2="214"/>
+    <line class="sym" x1="682" y1="208" x2="682" y2="220"/><line class="sym" x1="687" y1="208" x2="687" y2="220"/>
+    <text class="ltxt" x="706" y="218">One and only one (1..1)</text>
+
+    <line class="conn" x1="650" y1="236" x2="694" y2="236"/>
+    <line class="sym" x1="694" y1="236" x2="683" y2="230"/><line class="sym" x1="694" y1="236" x2="683" y2="242"/>
+    <line class="sym" x1="679" y1="230" x2="679" y2="242"/>
+    <text class="ltxt" x="706" y="240">One or many (1..*)</text>
+
+    <line class="conn" x1="650" y1="258" x2="694" y2="258"/>
+    <line class="sym" x1="694" y1="258" x2="683" y2="252"/><line class="sym" x1="694" y1="258" x2="683" y2="264"/>
+    <circle class="sym-fill" cx="677" cy="258" r="3.8"/>
+    <text class="ltxt" x="706" y="262">Zero or many (0..*)</text>
+  </g>
+</svg>

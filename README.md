@@ -179,6 +179,25 @@ node scripts/test_concurrency.js --reset
 
 ---
 
+## Database Design — Three Crow's Foot ERDs
+
+### 1. Conceptual ERD
+High-level business entities (`Category`, `Relief Good`, `Stock Batch`, `User`, `Dispatch`, `Municipality`, `Audit Log`) and relationship cardinalities without database-specific data types, keys, or indexes.
+
+![Conceptual ERD — Crow's Foot Notation](docs/diagrams/01-conceptual-erd.jpg)
+
+### 2. Logical ERD (3NF)
+Fully 3NF-normalized relations showing `PK`, `FK`, `UK`, mandatory/optional attribute markers, and the associative entity `Dispatch_Item` resolving the M:N relationship between `Dispatch` and `Stock_Batch`.
+
+![Logical ERD — Crow's Foot Notation (3NF)](docs/diagrams/02-logical-erd.jpg)
+
+### 3. Physical ERD (PostgreSQL 14+)
+Exact PostgreSQL implementation matching `database/schema.sql` with UML `«table»` stereotypes, SQL types, defaults, `CHECK`/`UNIQUE` constraints, and physical indexes.
+
+![Physical ERD — PostgreSQL 14+](docs/diagrams/03-physical-erd.jpg)
+
+---
+
 ## Data Dictionary (Matching `database/schema.sql`)
 
 ### 1. `users`

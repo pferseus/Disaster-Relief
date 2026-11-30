@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual ERD — Disaster Relief Goods Allocation and Dispatch System</title>
+  <desc id="desc">Crow's Foot Conceptual Entity-Relationship Diagram showing 7 core business entities and their associations without database types or foreign keys.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 20px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Inter, Arial, sans-serif; fill: #475569; }
+      .entity-box { fill: #f8fafc; stroke: #1e3a5f; stroke-width: 1.8; rx: 8; }
+      .entity-head { fill: #0f2942; }
+      .entity-name { font: 700 14px "Segoe UI", Inter, Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+      .entity-desc { font: 400 11.5px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+      .entity-bullet { font: 600 11.5px "Segoe UI", Inter, Arial, sans-serif; fill: #0369a1; }
+      .conn { fill: none; stroke: #334155; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .sym { fill: none; stroke: #0f172a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .sym-fill { fill: #ffffff; stroke: #0f172a; stroke-width: 1.8; }
+      .rel-pill { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .rel-text { font: 600 11.5px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .card-text { font: 600 10.5px "Consolas", monospace; fill: #475569; }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 8; }
+      .legend-title { font: 700 12px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .legend-text { font: 400 11px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="740"/>
+
+  <!-- Header -->
+  <text class="title" x="40" y="38">1. Conceptual ERD — Crow's Foot Notation</text>
+  <text class="subtitle" x="40" y="60">Disaster Relief Goods Allocation &amp; Dispatch System (Core Business Entities, Associations &amp; Cardinalities; Implementation-Free)</text>
+
+  <!-- ==================== CONNECTORS & CROW'S FOOT ==================== -->
+  <!-- 1. Category (270,153) to Relief Good (450,153) -->
+  <path class="conn" d="M 270 153 L 450 153"/>
+  <!-- One-and-only-one at x=270 -->
+  <line class="sym" x1="280" y1="145" x2="280" y2="161"/>
+  <line class="sym" x1="286" y1="145" x2="286" y2="161"/>
+  <!-- Zero-or-many at x=450 -->
+  <line class="sym" x1="450" y1="153" x2="438" y2="145"/>
+  <line class="sym" x1="450" y1="153" x2="438" y2="161"/>
+  <circle class="sym-fill" cx="432" cy="153" r="4.5"/>
+  <rect class="rel-pill" x="320" y="128" width="80" height="20"/>
+  <text class="rel-text" x="360" y="142">classifies</text>
+  <text class="card-text" x="275" y="175">1..1</text>
+  <text class="card-text" x="422" y="175">0..*</text>
+
+  <!-- 2. Relief Good (670,153) to Stock Batch (840,153) -->
+  <path class="conn" d="M 670 153 L 840 153"/>
+  <line class="sym" x1="680" y1="145" x2="680" y2="161"/>
+  <line class="sym" x1="686" y1="145" x2="686" y2="161"/>
+  <line class="sym" x1="840" y1="153" x2="828" y2="145"/>
+  <line class="sym" x1="840" y1="153" x2="828" y2="161"/>
+  <circle class="sym-fill" cx="822" cy="153" r="4.5"/>
+  <rect class="rel-pill" x="713" y="128" width="84" height="20"/>
+  <text class="rel-text" x="755" y="142">stocked in</text>
+  <text class="card-text" x="675" y="175">1..1</text>
+  <text class="card-text" x="812" y="175">0..*</text>
+
+  <!-- 3. User (270,413) to Dispatch (450,413) -->
+  <path class="conn" d="M 270 413 L 450 413"/>
+  <line class="sym" x1="280" y1="405" x2="280" y2="421"/>
+  <line class="sym" x1="286" y1="405" x2="286" y2="421"/>
+  <line class="sym" x1="450" y1="413" x2="438" y2="405"/>
+  <line class="sym" x1="450" y1="413" x2="438" y2="421"/>
+  <circle class="sym-fill" cx="432" cy="413" r="4.5"/>
+  <rect class="rel-pill" x="307" y="388" width="106" height="20"/>
+  <text class="rel-text" x="360" y="402">creates / posts</text>
+  <text class="card-text" x="275" y="435">1..1</text>
+  <text class="card-text" x="422" y="435">0..*</text>
+
+  <!-- 4. User (170,471) to Audit Log (170,550) -->
+  <path class="conn" d="M 170 471 L 170 550"/>
+  <line class="sym" x1="162" y1="481" x2="178" y2="481"/>
+  <line class="sym" x1="162" y1="487" x2="178" y2="487"/>
+  <line class="sym" x1="170" y1="550" x2="162" y2="538"/>
+  <line class="sym" x1="170" y1="550" x2="178" y2="538"/>
+  <circle class="sym-fill" cx="170" cy="532" r="4.5"/>
+  <rect class="rel-pill" x="184" y="500" width="70" height="20"/>
+  <text class="rel-text" x="219" y="514">triggers</text>
+  <text class="card-text" x="132" y="490">1..1</text>
+  <text class="card-text" x="132" y="542">0..*</text>
+
+  <!-- 5. Municipality (840,413) to Dispatch (670,413) -->
+  <path class="conn" d="M 840 413 L 670 413"/>
+  <line class="sym" x1="830" y1="405" x2="830" y2="421"/>
+  <line class="sym" x1="824" y1="405" x2="824" y2="421"/>
+  <line class="sym" x1="670" y1="413" x2="682" y2="405"/>
+  <line class="sym" x1="670" y1="413" x2="682" y2="421"/>
+  <circle class="sym-fill" cx="688" cy="413" r="4.5"/>
+  <rect class="rel-pill" x="717" y="388" width="76" height="20"/>
+  <text class="rel-text" x="755" y="402">receives</text>
+  <text class="card-text" x="812" y="435">1..1</text>
+  <text class="card-text" x="676" y="435">0..*</text>
+
+  <!-- 6. Dispatch (560,345) to Stock Batch (950,211) (M:N at Conceptual Level) -->
+  <path class="conn" d="M 560 345 L 560 272 L 950 272 L 950 211"/>
+  <!-- Zero-or-many at Dispatch top (560,345) -->
+  <line class="sym" x1="560" y1="345" x2="552" y2="333"/>
+  <line class="sym" x1="560" y1="345" x2="568" y2="333"/>
+  <circle class="sym-fill" cx="560" cy="327" r="4.5"/>
+  <!-- One-or-many at Stock Batch bottom (950,211) -->
+  <line class="sym" x1="950" y1="211" x2="942" y2="223"/>
+  <line class="sym" x1="950" y1="211" x2="958" y2="223"/>
+  <line class="sym" x1="942" y1="227" x2="958" y2="227"/>
+  <rect class="rel-pill" x="692" y="261" width="126" height="22"/>
+  <text class="rel-text" x="755" y="276">allocates (M : N)</text>
+  <text class="card-text" x="572" y="336">0..*</text>
+  <text class="card-text" x="962" y="232">1..*</text>
+
+  <!-- ==================== ENTITIES ==================== -->
+  <!-- Category -->
+  <g transform="translate(70,100)">
+    <rect class="entity-box" width="200" height="106"/>
+    <path class="entity-head" d="M 8 0 H 192 Q 200 0 200 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="100" y="21">Category</text>
+    <text class="entity-desc" x="14" y="54">Physical supply group</text>
+    <text class="entity-desc" x="14" y="73">(Food, Water, Hygiene,</text>
+    <text class="entity-desc" x="14" y="90">Emergency Shelter)</text>
+  </g>
+
+  <!-- Relief Good -->
+  <g transform="translate(450,95)">
+    <rect class="entity-box" width="220" height="116"/>
+    <path class="entity-head" d="M 8 0 H 212 Q 220 0 220 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="110" y="21">Relief Good</text>
+    <text class="entity-desc" x="14" y="54">Master catalog item</text>
+    <text class="entity-desc" x="14" y="73">(code, name, unit, shelf</text>
+    <text class="entity-desc" x="14" y="90">perishability, min reorder)</text>
+  </g>
+
+  <!-- Stock Batch -->
+  <g transform="translate(840,95)">
+    <rect class="entity-box" width="220" height="116"/>
+    <path class="entity-head" d="M 8 0 H 212 Q 220 0 220 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="110" y="21">Stock Batch</text>
+    <text class="entity-desc" x="14" y="54">Physical warehouse lot</text>
+    <text class="entity-desc" x="14" y="73">(batch code, hub, qty</text>
+    <text class="entity-desc" x="14" y="90">balance, expiry date, status)</text>
+  </g>
+
+  <!-- User -->
+  <g transform="translate(70,355)">
+    <rect class="entity-box" width="200" height="116"/>
+    <path class="entity-head" d="M 8 0 H 192 Q 200 0 200 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="100" y="21">User</text>
+    <text class="entity-desc" x="14" y="54">System actor profile</text>
+    <text class="entity-desc" x="14" y="73">(Administrator or</text>
+    <text class="entity-desc" x="14" y="90">Logistics Coordinator)</text>
+  </g>
+
+  <!-- Dispatch -->
+  <g transform="translate(450,345)">
+    <rect class="entity-box" width="220" height="126"/>
+    <path class="entity-head" d="M 8 0 H 212 Q 220 0 220 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="110" y="21">Dispatch</text>
+    <text class="entity-desc" x="14" y="54">Waybill release event</text>
+    <text class="entity-desc" x="14" y="73">(waybill code, date,</text>
+    <text class="entity-desc" x="14" y="90">status: DRAFT / POSTED /</text>
+    <text class="entity-desc" x="14" y="107">CANCELLED, remarks)</text>
+  </g>
+
+  <!-- Municipality -->
+  <g transform="translate(840,355)">
+    <rect class="entity-box" width="220" height="116"/>
+    <path class="entity-head" d="M 8 0 H 212 Q 220 0 220 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="110" y="21">Municipality</text>
+    <text class="entity-desc" x="14" y="54">Recipient LGU / city</text>
+    <text class="entity-desc" x="14" y="73">(code, province, priority</text>
+    <text class="entity-desc" x="14" y="90">level, minimum relief quota)</text>
+  </g>
+
+  <!-- Audit Log -->
+  <g transform="translate(70,550)">
+    <rect class="entity-box" width="220" height="110"/>
+    <path class="entity-head" d="M 8 0 H 212 Q 220 0 220 8 V 32 H 0 V 8 Q 0 0 8 0 Z"/>
+    <text class="entity-name" x="110" y="21">Audit Log</text>
+    <text class="entity-desc" x="14" y="54">Append-only accountability</text>
+    <text class="entity-desc" x="14" y="73">record (action, target,</text>
+    <text class="entity-desc" x="14" y="90">details, timestamp)</text>
+  </g>
+
+  <!-- ==================== NOTATION LEGEND ==================== -->
+  <g transform="translate(450,550)">
+    <rect class="legend-box" width="610" height="110"/>
+    <text class="legend-title" x="18" y="24">Crow's Foot Notation Legend (Conceptual Level)</text>
+
+    <!-- || One and only one -->
+    <line class="conn" x1="20" y1="48" x2="66" y2="48"/>
+    <line class="sym" x1="52" y1="41" x2="52" y2="55"/>
+    <line class="sym" x1="58" y1="41" x2="58" y2="55"/>
+    <text class="legend-text" x="78" y="52">One and only one (1..1)</text>
+
+    <!-- }| One or many -->
+    <line class="conn" x1="20" y1="80" x2="66" y2="80"/>
+    <line class="sym" x1="66" y1="80" x2="54" y2="73"/>
+    <line class="sym" x1="66" y1="80" x2="54" y2="87"/>
+    <line class="sym" x1="50" y1="73" x2="50" y2="87"/>
+    <text class="legend-text" x="78" y="84">One or many (1..*)</text>
+
+    <!-- }o Zero or many -->
+    <line class="conn" x1="270" y1="48" x2="316" y2="48"/>
+    <line class="sym" x1="316" y1="48" x2="304" y2="41"/>
+    <line class="sym" x1="316" y1="48" x2="304" y2="55"/>
+    <circle class="sym-fill" cx="298" cy="48" r="4"/>
+    <text class="legend-text" x="328" y="52">Zero or many (0..*)</text>
+
+    <text class="legend-text" x="270" y="80">M:N between Dispatch and Stock Batch is resolved</text>
+    <text class="legend-text" x="270" y="96">by Dispatch_Item in the Logical ERD (3NF).</text>
+  </g>
+</svg>

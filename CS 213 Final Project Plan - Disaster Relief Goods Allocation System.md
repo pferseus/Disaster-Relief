@@ -146,9 +146,17 @@ WHERE batch_id = $2;
 
 ## **Three Separate Crow's Foot ERDs Plan**
 
-1. **Conceptual ERD:** High-level domain visualization containing core entities (`User`, `Municipality`, `Category`, `Relief_Good`, `Stock_Batch`, `Dispatch`, `Audit_Log`) and their relationships with cardinalities, omitting data types and foreign key fields.  
-2. **Logical ERD:** Fully 3NF-normalized schema model. Resolves the many-to-many relationship between `Dispatch` and `Stock_Batch` using the associative entity `Dispatch_Item`. Displays primary keys, foreign keys, mandatory/optional attributes, and normalization boundaries.  
+1. **Conceptual ERD:** High-level domain visualization containing core entities (`User`, `Municipality`, `Category`, `Relief_Good`, `Stock_Batch`, `Dispatch`, `Audit_Log`) and their relationships with cardinalities, omitting data types and foreign key fields.
+
+![1. Conceptual ERD — Crow's Foot Notation](docs/diagrams/01-conceptual-erd.jpg)
+
+2. **Logical ERD:** Fully 3NF-normalized schema model. Resolves the many-to-many relationship between `Dispatch` and `Stock_Batch` using the associative entity `Dispatch_Item`. Displays primary keys, foreign keys, mandatory/optional attributes, and normalization boundaries.
+
+![2. Logical ERD — Crow's Foot Notation (3NF)](docs/diagrams/02-logical-erd.jpg)
+
 3. **Physical ERD:** Production database model detailing explicit SQL identifiers, engine-specific data types, `NOT NULL` constraints, `DEFAULT` values, `CHECK` constraints, composite indexes, and UML `<<table >>` stereotypes corresponding directly to `schema.sql`.
+
+![3. Physical ERD — PostgreSQL 14+ (schema.sql)](docs/diagrams/03-physical-erd.jpg)
 
 ## **Complete Physical Relational Schema (schema.sql)**
 

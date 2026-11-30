@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS 213 SA 3 — Technical Project Documentation | Disaster Relief Goods Allocation &amp; Dispatch System</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #4b5563;
+      --navy: #0f2942;
+      --accent: #0369a1;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    @page {
+      size: letter portrait;
+      margin: 0.75in 0.75in 0.8in 0.75in;
+      @top-right {
+        content: "CS 213 SA 3 — Disaster Relief Goods Allocation & Dispatch System";
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        font-size: 8pt;
+        color: #6b7280;
+        border-bottom: 0.5pt solid #d1d5db;
+        padding-bottom: 4pt;
+      }
+      @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #6b7280;
+      }
+    }
+
+    @page :first {
+      @top-right { content: normal; border-bottom: none; }
+      @bottom-center { content: normal; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      color: var(--ink);
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen Preview Action Bar (Hidden in Print / PDF) */
+    .print-toolbar {
+      max-width: 8.5in;
+      margin: 16px auto 0;
+      padding: 10px 18px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 9pt;
+    }
+
+    .print-toolbar-note {
+      color: #cbd5e1;
+      font-size: 8.5pt;
+    }
+
+    .print-btn {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid #ffffff;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 9pt;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Formal Letter-Size Sheet Wrapper on Screen */
+    .doc-sheet {
+      max-width: 8.5in;
+      margin: 16px auto 32px;
+      background: var(--surface);
+      padding: 0.75in;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    /* ==================== COVER PAGE ==================== */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 9.2in;
+      padding-top: 0.35in;
+    }
+
+    .cover-top-rule {
+      border-top: 4px solid var(--navy);
+      padding-top: 18px;
+    }
+
+    .cover-course {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .cover-assessment {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 36px;
+    }
+
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25pt;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .cover-abstract {
+      font-size: 10pt;
+      color: var(--ink-secondary);
+      text-align: justify;
+      margin: 0 0 28px;
+    }
+
+    .cover-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 9.5pt;
+    }
+
+    .cover-meta-table th,
+    .cover-meta-table td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cover-meta-table th {
+      width: 30%;
+      background: var(--subtle);
+      color: var(--navy);
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 9.5pt;
+    }
+
+    .cover-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ==================== TOC & LIST OF FIGURES ==================== */
+    .toc-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15pt;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--navy);
+      padding-bottom: 6px;
+      margin: 0 0 14px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+    }
+
+    .toc-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 10pt;
+    }
+
+    .toc-list li.toc-sub {
+      padding-left: 22px;
+      font-size: 9.3pt;
+      color: var(--ink-secondary);
+      border-bottom: 1px dotted var(--border-light);
+    }
+
+    .toc-list a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .toc-sec-tag {
+      font-size: 8.5pt;
+      color: var(--ink-muted);
+      font-family: "Consolas", monospace;
+    }
+
+    /* ==================== DOCUMENT BODY HEADINGS & TEXT ==================== */
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 24px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--navy);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 16px 0 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 11px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.8pt;
+      background: var(--subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      color: var(--navy);
+    }
+
+    /* Print-Friendly SQL Code Blocks (Light Background, High Contrast) */
+    pre.sql-block {
+      background: var(--subtle);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--navy);
+      padding: 10px 12px;
+      border-radius: 3px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.5pt;
+      line-height: 1.42;
+      overflow-x: auto;
+      margin: 8px 0 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Formal Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.6pt;
+    }
+
+    table.data-table thead {
+      display: table-header-group;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border);
+      padding: 5.5px 7.5px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    table.data-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Restrained Formal Labels (Print-Safe) */
+    .tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      background: var(--subtle);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .tag-navy {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: #f0f9ff;
+    }
+
+    .tag-allow {
+      border-color: #166534;
+      color: #166534;
+      background: #f0fdf4;
+    }
+
+    .tag-deny {
+      border-color: #991b1b;
+      color: #991b1b;
+      background: #fef2f2;
+    }
+
+    /* Formal Figures */
+    figure.diagram-figure {
+      margin: 12px 0 16px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure.diagram-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figure.diagram-figure figcaption {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-light);
+      font-size: 8.6pt;
+      color: var(--ink-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .cover-page {
+        min-height: 9.1in;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-toolbar no-print">
+    <div>
+      <strong>Formal Print-Ready Documentation</strong>
+      <div class="print-toolbar-note">In the Print dialog, select <em>Save as PDF</em>, Paper Size <em>Letter</em>, and enable <em>Background graphics</em>.</div>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="doc-sheet">
+    <!-- ==================== PAGE 1: FORMAL COVER PAGE ==================== -->
+    <section class="cover-page">
+      <div class="cover-top-rule">
+        <div class="cover-course">CS 213 &mdash; Database Management System</div>
+        <div class="cover-assessment">Summative Assessment 3 (SA 3) &mdash; Database Application Project</div>
+
+        <h1 class="cover-title">Disaster Relief Goods Allocation &amp; Dispatch System</h1>
+        <p class="cover-subtitle">Technical System Design, Three-Level Crow's Foot ERDs, Data Dictionary &amp; Implementation Documentation</p>
+
+        <p class="cover-abstract">
+          This document presents the system requirements, role-based security architecture, three-tier client&ndash;server design, three-level Crow's Foot database models (Conceptual, Logical in Third Normal Form, and Physical matching PostgreSQL DDL), complete data dictionary, and operational report specifications for the Disaster Relief Goods Allocation &amp; Dispatch System. The application manages physical disaster relief supplies using raw parameterized SQL, explicit ACID transactions with pessimistic row-level locking (<code>SELECT ... FOR UPDATE</code>), and First-Expired-First-Out (FEFO) batch allocation.
+        </p>
+
+        <table class="cover-meta-table">
+          <tbody>
+            <tr><th>Course &amp; Assessment</th><td>CS 213 &mdash; Database Management System (SA 3: Database Application Project)</td></tr>
+            <tr><th>System Title</th><td>Disaster Relief Goods Allocation &amp; Dispatch System</td></tr>
+            <tr><th>Operational Domain</th><td>Physical Disaster Relief Supplies (Food Packs, Water, Canned Goods, Hygiene, Shelter)</td></tr>
+            <tr><th>Application Architecture</th><td>3-Tier Client/Server Web Application (Browser SPA &rarr; Node.js / Express REST API &rarr; PostgreSQL 14+)</td></tr>
+            <tr><th>Database Driver Policy</th><td>Raw Parameterized SQL via native <code>pg</code> driver (Zero Object-Relational Mapping libraries)</td></tr>
+            <tr><th>Relational Schema</th><td>8 Normalized Tables in Third Normal Form (<code>database/schema.sql</code>) with 6 Performance Indexes</td></tr>
+            <tr><th>Prepared For</th><td>Ivy Kim D. Machica, Faculty</td></tr>
+            <tr><th>Submitted By</th><td><em>[Group / Student Name(s)]</em></td></tr>
+            <tr><th>Submission Date</th><td>November 30, 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cover-footer">
+        <span>CS 213 &mdash; SA 3 Database Application Project</span>
+        <span>PostgreSQL 14+ &bull; Node.js + Express &bull; Crow's Foot UML</span>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: TABLE OF CONTENTS & LIST OF FIGURES ==================== -->
+    <div class="page-break"></div>
+    <h2 class="toc-title" style="border-bottom: 1.5px solid var(--navy); margin-top: 0;">Table of Contents</h2>
+    <ul class="toc-list">
+      <li><a href="#sec-1"><strong>1. Executive Summary &amp; Problem Definition</strong></a><span class="toc-sec-tag">Section 1</span></li>
+      <li><a href="#sec-2"><strong>2. Scope Boundaries, End-to-End Workflow &amp; Business Rules</strong></a><span class="toc-sec-tag">Section 2</span></li>
+      <li><a href="#sec-3"><strong>3. Testable Requirements Specification</strong></a><span class="toc-sec-tag">Section 3</span></li>
+      <li><a href="#sec-4"><strong>4. Role&ndash;Permission Matrix &amp; Security Controls</strong></a><span class="toc-sec-tag">Section 4</span></li>
+      <li><a href="#sec-5"><strong>5. Client&ndash;Server Architecture &amp; Transaction Walkthrough</strong></a><span class="toc-sec-tag">Section 5</span></li>
+      <li><a href="#sec-6"><strong>6. Three-Level Database Design (Crow's Foot ERDs)</strong></a><span class="toc-sec-tag">Section 6</span></li>
+      <li class="toc-sub"><a href="#sec-6-1">6.1 Conceptual ERD (Business Entities &amp; Cardinalities)</a><span class="toc-sec-tag">6.1</span></li>
+      <li class="toc-sub"><a href="#sec-6-2">6.2 Logical ERD &amp; Normalization Proof (1NF &rarr; 2NF &rarr; 3NF)</a><span class="toc-sec-tag">6.2</span></li>
+      <li class="toc-sub"><a href="#sec-6-3">6.3 Physical ERD (PostgreSQL 14+ Implementation)</a><span class="toc-sec-tag">6.3</span></li>
+      <li><a href="#sec-7"><strong>7. Complete Data Dictionary &amp; Indexing Justifications</strong></a><span class="toc-sec-tag">Section 7</span></li>
+      <li class="toc-sub"><a href="#sec-7-tables">7.1&ndash;7.8 Table Field Definitions (<code>users</code> through <code>audit_logs</code>)</a><span class="toc-sec-tag">7.1&ndash;7.8</span></li>
+      <li class="toc-sub"><a href="#sec-7-9">7.9 Index &amp; Constraint Design Justifications</a><span class="toc-sec-tag">7.9</span></li>
+      <li><a href="#sec-8"><strong>8. Implementation Notes &amp; Operational Report Descriptions</strong></a><span class="toc-sec-tag">Section 8</span></li>
+    </ul>
+
+    <h2 class="toc-title" style="border-bottom: 1.5px solid var(--navy);">List of Figures</h2>
+    <ul class="toc-list">
+      <li><a href="#fig-1"><strong>Figure 1:</strong> 3-Tier Client&ndash;Server Architecture Diagram</a><span class="toc-sec-tag">Section 5</span></li>
+      <li><a href="#fig-2"><strong>Figure 2:</strong> Conceptual Crow's Foot ERD (7 Core Business Entities)</a><span class="toc-sec-tag">Section 6.1</span></li>
+      <li><a href="#fig-3"><strong>Figure 3:</strong> Logical Crow's Foot ERD (8 Relations in 3NF)</a><span class="toc-sec-tag">Section 6.2</span></li>
+      <li><a href="#fig-4"><strong>Figure 4:</strong> Physical Crow's Foot ERD (PostgreSQL 14+ / <code>database/schema.sql</code>)</a><span class="toc-sec-tag">Section 6.3</span></li>
+    </ul>
+
+    <!-- ==================== SECTION 1: EXECUTIVE SUMMARY & PROBLEM ==================== -->
+    <div class="page-break"></div>
+    <h2 id="sec-1">1. Executive Summary &amp; Problem Definition</h2>
+    <p>
+      The <strong>Disaster Relief Goods Allocation &amp; Dispatch System</strong> is a 3-tier client/server web database application built to manage physical disaster relief inventory and municipal dispatch operations. It tracks perishable and non-perishable supplies, enforces <strong>First-Expired-First-Out (FEFO)</strong> batch allocation inside explicit ACID transactions, prevents concurrent double-allocation via pessimistic row-level locking (<code>SELECT ... FOR UPDATE</code>), enforces server-side Role-Based Access Control (RBAC), records state-changing actions in an append-only audit trail, and produces operational reports.
+    </p>
+
+    <h3>1.1 Problem Statement</h3>
+    <p>
+      Disaster response agencies and local relief hubs frequently rely on manual paper ledgers or disconnected spreadsheets during emergency relief waves. That manual process causes three critical failures: (1) <strong>concurrent double-allocation</strong> of the same physical warehouse stock to multiple municipalities, (2) <strong>spoilage of perishable relief goods</strong> when older lots are overlooked in favor of newer deliveries, and (3) <strong>lack of accountability</strong> due to missing transaction audit logs and inaccurate summaries that mix unposted drafts with completed dispatches.
+    </p>
+
+    <h3>1.2 Intended Users</h3>
+    <ul>
+      <li><strong>Logistics Coordinator (<code>COORDINATOR</code>):</strong> Maintains the relief goods catalog, logs incoming stock batches with warehouse locations and expiration dates, prepares draft waybills, and executes atomic FEFO dispatches to recipient municipalities.</li>
+      <li><strong>Administrator (<code>ADMIN</code>):</strong> Manages user accounts, registers recipient municipalities and minimum relief quotas, inspects operational reports (Detailed, Summary, and Exception alerts), and reviews the immutable audit trail.</li>
+    </ul>
+
+    <!-- ==================== SECTION 2: SCOPE, WORKFLOW & BUSINESS RULES ==================== -->
+    <h2 id="sec-2">2. Scope Boundaries, End-to-End Workflow &amp; Business Rules</h2>
+    <h3>2.1 Scope Boundaries</h3>
+    <ul>
+      <li><strong>In-Scope:</strong> Physical relief goods catalog (food packs, drinking water, canned goods, rice sacks, hygiene kits, tarpaulins, blankets), batch-level intake with expiration dates, recipient municipality registry and quotas, multi-item FEFO dispatch transactions, draft vs. posted vs. cancelled waybill states, server-side RBAC, append-only audit logging, and operational reporting.</li>
+      <li><strong>Out-of-Scope:</strong> Cold-chain pharmaceuticals, medical supply workflows, temperature telemetry, GPS fleet tracking, payment gateways, external single sign-on (SSO), and external reporting data marts or ETL pipelines.</li>
+    </ul>
+
+    <h3>2.2 End-to-End Operational Workflow</h3>
+    <ol>
+      <li><strong>Catalog &amp; Batch Intake:</strong> A Logistics Coordinator registers relief items under categories and records incoming <code>stock_batches</code> with received quantities, warehouse hub, and optional expiration dates (<code>NULL</code> for non-perishable items).</li>
+      <li><strong>Draft Creation (Optional):</strong> A Coordinator may save a waybill in <code>DRAFT</code> status without deducting inventory balances.</li>
+      <li><strong>Atomic FEFO Dispatch Posting:</strong> When posting a dispatch, a single PostgreSQL transaction locks eligible <code>ACTIVE</code> batches ordered by earliest expiration date (<code>FEFO</code>), verifies total stock sufficiency, inserts the <code>dispatches</code> header, splits quantities across batches into <code>dispatch_items</code>, deducts <code>stock_batches.qty_available</code>, marks depleted batches, and inserts a <code>POST_DISPATCH</code> record into <code>audit_logs</code>.</li>
+      <li><strong>Reporting &amp; Audit Review:</strong> Administrators filter Detailed Dispatch History (<code>RPT-01</code>), review Distribution Summaries (<code>RPT-02</code>), monitor Exception Alerts (<code>RPT-03</code>), and audit operational logs (<code>SEC-03</code>).</li>
+    </ol>
+
+    <h3>2.3 Core Business Rules</h3>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width:76px;">Rule ID</th><th style="width:165px;">Title</th><th>Enforcement Specification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>BR-01</strong></td><td>Admin Control</td><td>Only <code>ADMIN</code> may create/update/deactivate user accounts, manage municipalities and relief quotas, generate reports, and view <code>audit_logs</code>.</td></tr>
+        <tr><td><strong>BR-02</strong></td><td>Coordinator Operations</td><td>Only <code>COORDINATOR</code> may create/update/deactivate relief goods, log stock batches, create/cancel draft dispatches, and post FEFO dispatches.</td></tr>
+        <tr><td><strong>BR-03</strong></td><td>FEFO Allocation Rule</td><td>Candidate batches must have <code>status = 'ACTIVE'</code>, <code>qty_available &gt; 0</code>, and <code>(expiry_date IS NULL OR expiry_date &gt;= CURRENT_DATE)</code>, ordered by <code>expiry_date ASC NULLS LAST</code>. Expired batches are ineligible.</td></tr>
+        <tr><td><strong>BR-04</strong></td><td>Stock Sufficiency</td><td>A dispatch transaction must abort and roll back if available unexpired stock is less than requested quantity; <code>CHECK (qty_available &gt;= 0)</code> prevents negative balances at the DBMS level.</td></tr>
+        <tr><td><strong>BR-05</strong></td><td>Atomic Commit &amp; Rollback</td><td>Waybill header creation, FEFO line-item inserts, batch deductions, and audit logging execute in one <code>BEGIN ... COMMIT</code> block; any error triggers <code>ROLLBACK</code>.</td></tr>
+        <tr><td><strong>BR-06</strong></td><td>Draft &amp; Cancelled Isolation</td><td>Waybills in <code>DRAFT</code> or <code>CANCELLED</code> status never deduct stock and are strictly excluded from Detailed (<code>RPT-01</code>), Summary (<code>RPT-02</code>), and Quota Exception (<code>RPT-03</code>) totals.</td></tr>
+        <tr><td><strong>BR-07</strong></td><td>Exception Triggers</td><td>Flags: (a) active goods where active unexpired stock &le; <code>min_reorder_threshold</code>, (b) active batches with stock expiring within 14 days, and (c) active municipalities with posted units &lt; <code>min_relief_quota</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== SECTION 3: TESTABLE REQUIREMENTS ==================== -->
+    <h2 id="sec-3">3. Testable Requirements Specification</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th style="width:74px;">Req ID</th><th style="width:94px;">Category</th><th>Requirement Description</th><th style="width:100px;">Priority</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>FR-01</strong></td><td>Functional</td><td>Allow Coordinators to create, view, update, search, and soft-deactivate relief goods and record incoming stock batches with unique batch codes and expiration dates.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>FR-02</strong></td><td>Functional</td><td>Allow Coordinators to create, save as Draft, cancel Drafts, view details, and Post multi-item relief dispatches to active municipalities.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>SEC-01</strong></td><td>Security</td><td>Authenticate users via salted <code>bcryptjs</code> password hashing and server-managed JWT sessions; reject invalid credentials, inactive accounts, and logged-out tokens with HTTP <code>401</code>.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>SEC-02</strong></td><td>Security</td><td>Enforce the Role&ndash;Permission Matrix on every Express API route via <code>requireRole()</code>, returning HTTP <code>403</code> regardless of client UI state.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>SEC-03</strong></td><td>Security</td><td>Record sensitive operations (<code>POST_DISPATCH</code>, <code>CANCEL_DISPATCH</code>, user &amp; municipality changes) in append-only <code>audit_logs</code> with user, action, target, details, and timestamp.</td><td><span class="tag">Enhancement</span></td></tr>
+        <tr><td><strong>TRX-01</strong></td><td>Transaction</td><td>Execute dispatch header creation, FEFO batch splitting, stock deduction, and audit logging atomically so partial failures leave zero persisted changes.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>TRX-02</strong></td><td>Transaction</td><td>Prevent concurrent over-allocation via pessimistic row locks (<code>SELECT ... FOR UPDATE</code>), allowing one concurrent request to commit while rejecting conflicting attempts.</td><td><span class="tag">Enhancement</span></td></tr>
+        <tr><td><strong>RPT-01</strong></td><td>Reporting</td><td>Generate a Detailed Dispatch Report filtered by date range and municipality showing posted line items while excluding draft and cancelled waybills.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>RPT-02</strong></td><td>Reporting</td><td>Generate a Summary Distribution Report using SQL <code>SUM</code>, <code>COUNT</code>, and <code>GROUP BY</code> across categories, municipalities, and relief items.</td><td><span class="tag tag-navy">Core</span></td></tr>
+        <tr><td><strong>RPT-03</strong></td><td>Reporting</td><td>Generate an Exception Report identifying low-stock goods, batches expiring within the configured threshold window, and under-quota active municipalities.</td><td><span class="tag tag-navy">Core</span></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== SECTION 4: ROLE-PERMISSION MATRIX ==================== -->
+    <h2 id="sec-4">4. Role&ndash;Permission Matrix &amp; Security Controls</h2>
+    <table class="data-table">
+      <thead>
+        <tr><th>System Function / API Endpoint</th><th style="width:105px;">Administrator</th><th style="width:125px;">Logistics Coordinator</th><th>Server-Side Enforcement</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>View Relief Goods &amp; Stock Batch Balances (<code>GET /api/goods</code>, <code>/api/batches</code>)</td><td><span class="tag tag-allow">Allowed</span></td><td><span class="tag tag-allow">Allowed</span></td><td><code>requireAuth</code> validates JWT &amp; active session</td></tr>
+        <tr><td>Create / Update / Deactivate Goods &amp; Batches (<code>POST/PUT/PATCH /api/goods</code>, <code>/api/batches</code>)</td><td><span class="tag tag-deny">Denied (403)</span></td><td><span class="tag tag-allow">Allowed</span></td><td><code>requireRole('COORDINATOR')</code></td></tr>
+        <tr><td>Create Draft, Cancel Draft &amp; Post FEFO Dispatches (<code>/api/dispatches/*</code>)</td><td><span class="tag tag-deny">Denied (403)</span></td><td><span class="tag tag-allow">Allowed</span></td><td><code>requireRole('COORDINATOR')</code></td></tr>
+        <tr><td>Manage Municipalities &amp; Quotas (<code>POST/PUT /api/municipalities</code>)</td><td><span class="tag tag-allow">Allowed</span></td><td><span class="tag tag-deny">Denied (403)</span></td><td><code>requireRole('ADMIN')</code></td></tr>
+        <tr><td>Generate Detailed, Summary &amp; Exception Reports (<code>GET /api/reports/*</code>)</td><td><span class="tag tag-allow">Allowed</span></td><td><span class="tag tag-deny">Denied (403)</span></td><td><code>requireRole('ADMIN')</code></td></tr>
+        <tr><td>Create, Update &amp; Deactivate User Accounts (<code>/api/users/*</code>)</td><td><span class="tag tag-allow">Allowed</span></td><td><span class="tag tag-deny">Denied (403)</span></td><td><code>requireRole('ADMIN')</code></td></tr>
+        <tr><td>View Immutable Audit Trail (<code>GET /api/audit-logs</code>)</td><td><span class="tag tag-allow">Allowed</span></td><td><span class="tag tag-deny">Denied (403)</span></td><td><code>requireRole('ADMIN')</code></td></tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>Database Privilege Separation:</strong> All queries run through parameterized placeholders (<code>$1, $2, ...</code>) via native <code>pg.Pool</code> using credentials loaded from git-ignored <code>server/.env</code>. The least-privilege PostgreSQL role <code>relief_app_user</code> defined in <code>database/schema.sql</code> grants <code>SELECT, INSERT, UPDATE, DELETE</code> on operational tables and strictly <code>SELECT, INSERT</code> on <code>audit_logs</code> so application code cannot alter or purge historical audit records.
+    </p>
+
+    <!-- ==================== SECTION 5: ARCHITECTURE & WALKTHROUGH ==================== -->
+    <div class="page-break"></div>
+    <h2 id="sec-5">5. Client&ndash;Server Architecture &amp; Transaction Walkthrough</h2>
+    <figure id="fig-1" class="diagram-figure">
+      <img src="diagrams/04-client-server-architecture.svg" alt="3-Tier Client-Server Architecture Diagram" />
+      <figcaption>Figure 1: 3-Tier Client&ndash;Server Architecture separating Browser SPA, Express API/RBAC/FEFO Service Layer, and PostgreSQL 14+.</figcaption>
+    </figure>
+
+    <h3>5.1 Request Walkthrough: Posting a Multi-Item FEFO Dispatch (<code>POST /api/dispatches/post</code>)</h3>
+    <ol>
+      <li><strong>Client Submission:</strong> A Coordinator selects a municipality and requested relief goods/quantities in the browser UI and clicks <em>Post Dispatch</em>, sending JSON with a Bearer JWT token to <code>POST /api/dispatches/post</code>.</li>
+      <li><strong>Authentication &amp; RBAC Check:</strong> Express middleware <code>requireAuth</code> verifies the JWT against the server's active session registry and checks <code>users.is_active</code>; <code>requireRole('COORDINATOR')</code> blocks non-coordinators with HTTP <code>403</code>.</li>
+      <li><strong>Validation &amp; Transaction Start:</strong> Input items are validated (positive integers, unique <code>good_id</code> consolidation) and a dedicated pooled client begins an explicit ACID transaction (<code>BEGIN</code>).</li>
+      <li><strong>FEFO Row-Level Locking:</strong> For each requested item, PostgreSQL executes:
+<pre class="sql-block">SELECT batch_id, batch_code, qty_available, expiry_date
+FROM stock_batches
+WHERE good_id = $1
+  AND status = 'ACTIVE'
+  AND (expiry_date IS NULL OR expiry_date &gt;= CURRENT_DATE)
+  AND qty_available &gt; 0
+ORDER BY expiry_date ASC NULLS LAST, received_at ASC, batch_id ASC
+FOR UPDATE;</pre>
+      </li>
+      <li><strong>Stock Sufficiency Check:</strong> The service sums locked <code>qty_available</code> balances. If insufficient, it issues <code>ROLLBACK</code> and returns HTTP <code>400</code> without modifying any table.</li>
+      <li><strong>Waybill Header Creation:</strong> Inserts (or transitions from <code>DRAFT</code>) the waybill in <code>dispatches</code> with <code>status = 'POSTED'</code>.</li>
+      <li><strong>FEFO Split Allocation &amp; Deduction:</strong> Iterates through locked batches in earliest-expiry order, inserting allocated rows into <code>dispatch_items</code> and updating <code>stock_batches</code> (setting <code>status = 'DEPLETED'</code> when <code>qty_available</code> reaches <code>0</code>).</li>
+      <li><strong>Audit Trail Logging:</strong> Inserts a <code>POST_DISPATCH</code> entry into <code>audit_logs</code> capturing <code>user_id</code>, <code>target_table = 'dispatches'</code>, <code>target_id</code>, and summary details.</li>
+      <li><strong>Commit or Rollback:</strong> If any error occurs (including <code>?simulate_error=true</code>), PostgreSQL executes <code>ROLLBACK</code> and returns HTTP <code>500</code> with <code>rolled_back: true</code>; otherwise <code>COMMIT</code> finalizes all changes and returns HTTP <code>201</code> with the FEFO allocation receipt.</li>
+    </ol>
+
+    <!-- ==================== SECTION 6: THREE-LEVEL CROW'S FOOT ERDs ==================== -->
+    <div class="page-break"></div>
+    <h2 id="sec-6">6. Three-Level Database Design (Crow's Foot ERDs)</h2>
+
+    <h3 id="sec-6-1">6.1 Conceptual ERD (Business Entities &amp; Cardinalities)</h3>
+    <p>
+      The Conceptual ERD answers <em>what information the relief organization tracks and how business entities relate</em>, intentionally omitting SQL data types, primary/foreign key columns, and indexes. The many-to-many (<code>M:N</code>) relationship between <strong>Dispatch</strong> and <strong>Stock Batch</strong> is represented directly at this conceptual stage before resolution in the Logical ERD.
+    </p>
+    <figure id="fig-2" class="diagram-figure">
+      <img src="diagrams/01-conceptual-erd.jpg" alt="Conceptual ERD in Crow's Foot Notation" />
+      <figcaption>Figure 2: Conceptual Crow's Foot ERD showing 7 core business entities and relationship multiplicities.</figcaption>
+    </figure>
+
+    <div class="page-break"></div>
+    <h3 id="sec-6-2">6.2 Logical ERD (3NF Relations &amp; Normalization)</h3>
+    <p>
+      The Logical ERD answers <em>how data is structured to eliminate redundancy and preserve referential integrity</em>. It resolves the <code>M:N</code> association between <code>Dispatch</code> and <code>Stock_Batch</code> via the associative entity <code>Dispatch_Item</code> (carrying <code>qty_dispatched</code> and unique pair <code>(dispatch_id, batch_id)</code>), and classifies every attribute with keys (<code>PK</code>, <code>FK</code>, <code>UK</code>) and optionality (<code>*</code> required, <code>o</code> optional).
+    </p>
+    <figure id="fig-3" class="diagram-figure">
+      <img src="diagrams/02-logical-erd.jpg" alt="Logical ERD in Crow's Foot Notation (3NF)" />
+      <figcaption>Figure 3: Logical Crow's Foot ERD (8 relations in Third Normal Form with associative entity Dispatch_Item).</figcaption>
+    </figure>
+
+    <h3>Normalization Proof (1NF &rarr; 2NF &rarr; 3NF)</h3>
+    <ul>
+      <li><strong>First Normal Form (1NF):</strong> Every table stores atomic scalar values in each column with a single-column surrogate primary key (<code>user_id</code>, <code>municipality_id</code>, <code>category_id</code>, <code>good_id</code>, <code>batch_id</code>, <code>dispatch_id</code>, <code>dispatch_item_id</code>, <code>log_id</code>) and zero repeating item groups (multiple items per waybill are stored as separate rows in <code>dispatch_items</code>).</li>
+      <li><strong>Second Normal Form (2NF):</strong> All tables use single-attribute primary keys, eliminating partial key dependencies. In the associative table <code>dispatch_items</code>, the non-key attribute <code>qty_dispatched</code> depends strictly on the entire composite relationship <code>(dispatch_id, batch_id)</code> (also protected by <code>UNIQUE (dispatch_id, batch_id)</code>).</li>
+      <li><strong>Third Normal Form (3NF):</strong> Non-key attributes depend solely on their table's primary key&mdash;never on another non-key column:
+        <ul>
+          <li>Category attributes (<code>category_name</code>, <code>description</code>) live in <code>categories</code> rather than repeating in <code>relief_goods</code>.</li>
+          <li>Item metadata (<code>item_code</code>, <code>item_name</code>, <code>unit_of_measure</code>, <code>is_perishable</code>) lives in <code>relief_goods</code> rather than repeating in every <code>stock_batches</code> row.</li>
+          <li>Municipality attributes (<code>municipality_name</code>, <code>province</code>, <code>min_relief_quota</code>) and user details (<code>full_name</code>, <code>role</code>) are referenced via foreign keys in <code>dispatches</code> rather than duplicated per waybill.</li>
+        </ul>
+      </li>
+      <li><strong>Justified Operational Attribute (<code>stock_batches.qty_available</code>):</strong> Storing remaining lot balance directly on <code>stock_batches</code> avoids scanning the full <code>dispatch_items</code> history during high-concurrency FEFO allocation and allows <code>SELECT ... FOR UPDATE</code> + <code>CHECK (qty_available &gt;= 0 AND qty_available &lt;= qty_received)</code> to guarantee non-negative balances atomically at the DBMS level.</li>
+    </ul>
+
+    <div class="page-break"></div>
+    <h3 id="sec-6-3">6.3 Physical ERD (PostgreSQL 14+ Implementation)</h3>
+    <p>
+      The Physical ERD answers <em>how the logical design is implemented in PostgreSQL 14+</em>, matching <code>database/schema.sql</code> verbatim across all 8 <code>«table»</code> blocks, SQL types, nullability, defaults, foreign-key delete rules (<code>ON DELETE RESTRICT</code> / <code>CASCADE</code>), <code>UNIQUE</code>/<code>CHECK</code> constraints, and 6 physical indexes.
+    </p>
+    <figure id="fig-4" class="diagram-figure">
+      <img src="diagrams/03-physical-erd.jpg" alt="Physical ERD in Crow's Foot Notation matching schema.sql" />
+      <figcaption>Figure 4: Physical Crow's Foot ERD matching database/schema.sql verbatim (PostgreSQL 14+).</figcaption>
+    </figure>
+
+    <!-- ==================== SECTION 7: DATA DICTIONARY & INDEXES ==================== -->
+    <div class="page-break"></div>
+    <h2 id="sec-7">7. Complete Data Dictionary &amp; Indexing Justifications</h2>
+
+    <h3 id="sec-7-tables">7.1 <code>users</code> &mdash; System User Accounts</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>user_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>users_pkey</code>)</td><td>Unique surrogate user identifier</td></tr>
+        <tr><td><code>username</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_users_username</code>)</td><td>Unique login handle</td></tr>
+        <tr><td><code>password_hash</code></td><td><code>VARCHAR(255)</code></td><td>NO</td><td>&mdash;</td><td>Salted <code>bcryptjs</code> hash (<code>$2b$10$</code>)</td><td>Cryptographic password digest</td></tr>
+        <tr><td><code>full_name</code></td><td><code>VARCHAR(100)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code></td><td>Display name of staff member</td></tr>
+        <tr><td><code>role</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> <code>IN ('ADMIN', 'COORDINATOR')</code></td><td>RBAC authorization role</td></tr>
+        <tr><td><code>is_active</code></td><td><code>BOOLEAN</code></td><td>NO</td><td><code>TRUE</code></td><td><code>TRUE</code> / <code>FALSE</code></td><td>Deactivated users cannot log in</td></tr>
+        <tr><td><code>created_at</code></td><td><code>TIMESTAMP</code></td><td>NO</td><td><code>CURRENT_TIMESTAMP</code></td><td><code>NOT NULL</code></td><td>Account creation timestamp</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 <code>municipalities</code> &mdash; Recipient Municipalities &amp; Quotas</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>municipality_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>municipalities_pkey</code>)</td><td>Unique municipality identifier</td></tr>
+        <tr><td><code>muni_code</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_municipalities_muni_code</code>)</td><td>Official LGU code (e.g., <code>MUN-001</code>)</td></tr>
+        <tr><td><code>municipality_name</code></td><td><code>VARCHAR(100)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code></td><td>Municipality or city name</td></tr>
+        <tr><td><code>province</code></td><td><code>VARCHAR(100)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code></td><td>Province name</td></tr>
+        <tr><td><code>min_relief_quota</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> (<code>min_relief_quota &gt;= 0</code>)</td><td>Minimum target units for Exception Report</td></tr>
+        <tr><td><code>priority_level</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td><code>'NORMAL'</code></td><td><strong>CHECK</strong> <code>IN ('LOW','NORMAL','HIGH','CRITICAL')</code></td><td>Emergency response priority tier</td></tr>
+        <tr><td><code>is_active</code></td><td><code>BOOLEAN</code></td><td>NO</td><td><code>TRUE</code></td><td><code>TRUE</code> / <code>FALSE</code></td><td>Active recipient flag (filters quota alerts)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.3 <code>categories</code> &mdash; Relief Supply Categories</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>category_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>categories_pkey</code>)</td><td>Unique category identifier</td></tr>
+        <tr><td><code>category_name</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_categories_name</code>)</td><td>Classification name (e.g., <code>Food &amp; Nutrition</code>)</td></tr>
+        <tr><td><code>description</code></td><td><code>TEXT</code></td><td>YES</td><td><code>NULL</code></td><td>Nullable</td><td>Optional summary of supplies in group</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.4 <code>relief_goods</code> &mdash; Master Relief Goods Catalog</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>good_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>relief_goods_pkey</code>)</td><td>Unique relief item identifier</td></tr>
+        <tr><td><code>item_code</code></td><td><code>VARCHAR(30)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_relief_goods_item_code</code>)</td><td>Unique SKU/item code (e.g., <code>FFP-101</code>)</td></tr>
+        <tr><td><code>item_name</code></td><td><code>VARCHAR(100)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code></td><td>Descriptive item title</td></tr>
+        <tr><td><code>category_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>categories(category_id)</code> <code>ON DELETE RESTRICT</code></td><td>Parent relief category</td></tr>
+        <tr><td><code>unit_of_measure</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code> (e.g., <code>pack</code>, <code>case</code>, <code>sack</code>)</td><td>Unit label for counting stock</td></tr>
+        <tr><td><code>is_perishable</code></td><td><code>BOOLEAN</code></td><td>NO</td><td><code>TRUE</code></td><td><code>TRUE</code> / <code>FALSE</code></td><td>Determines whether batches require expiry date</td></tr>
+        <tr><td><code>min_reorder_threshold</code></td><td><code>INTEGER</code></td><td>NO</td><td><code>10</code></td><td><strong>CHECK</strong> (<code>min_reorder_threshold &gt;= 0</code>)</td><td>Threshold triggering low-stock alerts</td></tr>
+        <tr><td><code>status</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td><code>'ACTIVE'</code></td><td><strong>CHECK</strong> <code>IN ('ACTIVE', 'INACTIVE')</code></td><td>Catalog status (soft-deactivated when retired)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.5 <code>stock_batches</code> &mdash; Warehouse Lots &amp; FEFO Balances</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>batch_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>stock_batches_pkey</code>)</td><td>Unique lot/batch identifier</td></tr>
+        <tr><td><code>batch_code</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_stock_batches_batch_code</code>)</td><td>Unique warehouse lot code (e.g., <code>BATCH-FFP-A</code>)</td></tr>
+        <tr><td><code>good_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>relief_goods(good_id)</code> <code>ON DELETE RESTRICT</code></td><td>Catalog item stored in lot</td></tr>
+        <tr><td><code>warehouse_hub</code></td><td><code>VARCHAR(100)</code></td><td>NO</td><td>&mdash;</td><td><code>NOT NULL</code></td><td>Physical warehouse or staging yard</td></tr>
+        <tr><td><code>qty_received</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> (<code>qty_received &gt; 0</code>)</td><td>Initial lot quantity received</td></tr>
+        <tr><td><code>qty_available</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> (<code>qty_available &gt;= 0 AND qty_available &lt;= qty_received</code>)</td><td>Remaining dispatchable balance</td></tr>
+        <tr><td><code>expiry_date</code></td><td><code>DATE</code></td><td>YES</td><td><code>NULL</code></td><td>Nullable (<code>NULL</code> for non-perishable goods)</td><td>Expiration date driving FEFO order</td></tr>
+        <tr><td><code>received_at</code></td><td><code>TIMESTAMP</code></td><td>NO</td><td><code>CURRENT_TIMESTAMP</code></td><td><code>NOT NULL</code></td><td>Batch intake timestamp</td></tr>
+        <tr><td><code>status</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td><code>'ACTIVE'</code></td><td><strong>CHECK</strong> <code>IN ('ACTIVE', 'EXPIRED', 'DEPLETED')</code></td><td>Lot eligibility state</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.6 <code>dispatches</code> &mdash; Dispatch Waybill Headers</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>dispatch_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>dispatches_pkey</code>)</td><td>Unique waybill identifier</td></tr>
+        <tr><td><code>waybill_code</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td><strong>UNIQUE</strong> (<code>uq_dispatches_waybill_code</code>)</td><td>Human-readable waybill code (e.g., <code>WB-2026-0001</code>)</td></tr>
+        <tr><td><code>municipality_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>municipalities(municipality_id)</code> <code>ON DELETE RESTRICT</code></td><td>Recipient municipality</td></tr>
+        <tr><td><code>dispatched_by</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>users(user_id)</code> <code>ON DELETE RESTRICT</code></td><td>Coordinator who created/posted waybill</td></tr>
+        <tr><td><code>dispatch_date</code></td><td><code>TIMESTAMP</code></td><td>NO</td><td><code>CURRENT_TIMESTAMP</code></td><td><code>NOT NULL</code></td><td>Creation or posting timestamp</td></tr>
+        <tr><td><code>status</code></td><td><code>VARCHAR(20)</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> <code>IN ('DRAFT', 'POSTED', 'CANCELLED')</code></td><td>Lifecycle state (<code>POSTED</code> affects totals)</td></tr>
+        <tr><td><code>remarks</code></td><td><code>TEXT</code></td><td>YES</td><td><code>NULL</code></td><td>Nullable</td><td>Operational notes or draft summary</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.7 <code>dispatch_items</code> &mdash; Associative Allocation Line Items</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>dispatch_item_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>dispatch_items_pkey</code>)</td><td>Unique line-item identifier</td></tr>
+        <tr><td><code>dispatch_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>dispatches(dispatch_id)</code> <code>ON DELETE CASCADE</code>; <strong>UQ1</strong></td><td>Parent waybill header</td></tr>
+        <tr><td><code>batch_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>stock_batches(batch_id)</code> <code>ON DELETE RESTRICT</code>; <strong>UQ1</strong></td><td>Specific lot allocated via FEFO</td></tr>
+        <tr><td><code>qty_dispatched</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> (<code>qty_dispatched &gt; 0</code>)</td><td>Units deducted/allocated from batch</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.8 <code>audit_logs</code> &mdash; Append-Only Operational Audit Trail</h3>
+    <table class="data-table">
+      <thead><tr><th>Column</th><th>Data Type</th><th>Null</th><th>Default</th><th>Key / Constraints &amp; Valid Values</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>log_id</code></td><td><code>SERIAL</code></td><td>NO</td><td>auto</td><td><strong>PK</strong> (<code>audit_logs_pkey</code>)</td><td>Unique audit event identifier</td></tr>
+        <tr><td><code>user_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>FK</strong> &rarr; <code>users(user_id)</code> <code>ON DELETE RESTRICT</code></td><td>Acting user account</td></tr>
+        <tr><td><code>action_type</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td>e.g., <code>POST_DISPATCH</code>, <code>CANCEL_DISPATCH</code>, <code>CREATE_USER</code></td><td>Categorized event code</td></tr>
+        <tr><td><code>target_table</code></td><td><code>VARCHAR(50)</code></td><td>NO</td><td>&mdash;</td><td>e.g., <code>dispatches</code>, <code>users</code>, <code>municipalities</code></td><td>Affected database table</td></tr>
+        <tr><td><code>target_id</code></td><td><code>INTEGER</code></td><td>NO</td><td>&mdash;</td><td><strong>CHECK</strong> (<code>target_id &gt; 0</code>)</td><td>Primary key ID of target record</td></tr>
+        <tr><td><code>details</code></td><td><code>TEXT</code></td><td>YES</td><td><code>NULL</code></td><td>Nullable</td><td>Human-readable audit summary</td></tr>
+        <tr><td><code>created_at</code></td><td><code>TIMESTAMP</code></td><td>NO</td><td><code>CURRENT_TIMESTAMP</code></td><td><code>NOT NULL</code></td><td>Exact timestamp of logged action</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="sec-7-9">7.9 Index &amp; Constraint Design Justifications</h3>
+    <table class="data-table">
+      <thead><tr><th>Index / Constraint Name</th><th>Definition</th><th>Workflow &amp; Reporting Justification</th></tr></thead>
+      <tbody>
+        <tr><td><code>idx_stock_batches_fefo</code></td><td><code>ON stock_batches(good_id, expiry_date ASC NULLS LAST) WHERE status = 'ACTIVE'</code></td><td>Partial composite index enabling FEFO <code>SELECT ... FOR UPDATE</code> queries to locate active candidate lots in sorted expiry order without scanning depleted or expired rows.</td></tr>
+        <tr><td><code>idx_dispatches_reporting</code></td><td><code>ON dispatches(dispatch_date, status, municipality_id)</code></td><td>Accelerates <code>RPT-01</code> and <code>RPT-02</code> filtering on <code>status = 'POSTED'</code>, date windows, and municipality joins.</td></tr>
+        <tr><td><code>idx_relief_goods_category</code></td><td><code>ON relief_goods(category_id)</code></td><td>Eliminates sequential scans on category filters and <code>RPT-02</code> category aggregations.</td></tr>
+        <tr><td><code>idx_dispatch_items_dispatch</code></td><td><code>ON dispatch_items(dispatch_id)</code></td><td>Speeds up waybill detail lookups and multi-table join expansion in <code>RPT-01</code>.</td></tr>
+        <tr><td><code>idx_dispatch_items_batch</code></td><td><code>ON dispatch_items(batch_id)</code></td><td>Supports fast batch-to-dispatch joins in Summary and Exception reporting.</td></tr>
+        <tr><td><code>idx_audit_logs_user_created</code></td><td><code>ON audit_logs(user_id, created_at DESC)</code></td><td>Optimizes reverse-chronological Audit Trail queries filtered by actor.</td></tr>
+        <tr><td><code>UNIQUE</code> &amp; <code>CHECK</code> Guards</td><td><code>uq_relief_goods_item_code</code>, <code>uq_stock_batches_batch_code</code>, <code>uq_dispatches_waybill_code</code>, <code>uq_dispatch_items_pair</code>, <code>chk_stock_batches_available</code></td><td>Prevents duplicate codes (HTTP <code>409 Conflict</code>), duplicate batch lines per waybill, and negative stock balances even under concurrent race conditions.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== SECTION 8: IMPLEMENTATION NOTES & REPORTS ==================== -->
+    <h2 id="sec-8">8. Implementation Notes &amp; Operational Report Descriptions</h2>
+
+    <h3>8.1 Key Implementation Notes</h3>
+    <ul>
+      <li><strong>Zero-ORM Raw Parameterized SQL:</strong> Built strictly on native <code>pg</code> (<code>server/src/db.js</code>) using <code>$1..$n</code> bind parameters and a PostgreSQL error code mapper (<code>23505</code> &rarr; HTTP <code>409</code>, <code>23503</code>/<code>23514</code> &rarr; HTTP <code>400</code>).</li>
+      <li><strong>Soft-Deactivation Instead of Destructive Deletes:</strong> Operational records are never hard-deleted via public <code>DELETE</code> routes. Relief goods deactivate to <code>status = 'INACTIVE'</code>, user accounts set <code>is_active = FALSE</code> (immediately revoking sessions), and draft dispatches transition to <code>status = 'CANCELLED'</code>, preserving full foreign-key integrity and audit history.</li>
+      <li><strong>Atomic Transactions, Rollback Probe &amp; Concurrency Locking:</strong> <code>POST /api/dispatches/post</code> wraps all writes in <code>BEGIN ... COMMIT</code> with <code>SELECT ... FOR UPDATE</code> row locks. Passing <code>?simulate_error=true</code> throws a controlled error immediately prior to <code>COMMIT</code> to prove zero partial writes survive <code>ROLLBACK</code>.</li>
+      <li><strong>UI/UX &amp; Accessibility:</strong> Uses a responsive semantic-token design system supporting Light/Dark modes, native <code>&lt;dialog&gt;</code> modals, keyboard/screen-reader accessibility (WCAG 2.2 AA), and print-ready report styling.</li>
+    </ul>
+
+    <h3>8.2 Operational Reports (<code>ADMIN</code> Only &mdash; <code>server/src/routes/reports.js</code>)</h3>
+    <table class="data-table">
+      <thead><tr><th style="width:175px;">Report</th><th style="width:165px;">Endpoint &amp; Filters</th><th>Calculation Logic &amp; Exclusion Rules</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Detailed Dispatch Report</strong><br/>(<code>RPT-01</code> / <em>Dispatch History</em>)</td>
+          <td><code>GET /api/reports/detailed</code><br/>Filters: <code>start_date</code>, <code>end_date</code>, <code>municipality_id</code></td>
+          <td>Joins <code>dispatches</code>, <code>municipalities</code>, <code>users</code>, <code>dispatch_items</code>, <code>stock_batches</code>, <code>relief_goods</code>, and <code>categories</code>. Hard-filters <code>WHERE d.status = 'POSTED'</code> so <code>DRAFT</code> and <code>CANCELLED</code> waybills never appear. Returns waybill count, line count, total units, and print-ready rows.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Summary Distribution Report</strong><br/>(<code>RPT-02</code> / <em>Distribution Summary</em>)</td>
+          <td><code>GET /api/reports/summary</code><br/>Filters: <code>start_date</code>, <code>end_date</code>, <code>category_id</code>, <code>municipality_id</code></td>
+          <td>Runs 4 parallel aggregate SQL queries (<code>SUM(di.qty_dispatched)</code>, <code>COUNT(DISTINCT d.dispatch_id)</code>, <code>GROUP BY</code>) grouped by category, municipality, relief item, and category&times;municipality, strictly scoped to <code>d.status = 'POSTED'</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Exception Alerts Report</strong><br/>(<code>RPT-03</code> / <em>Alerts &amp; Exceptions</em>)</td>
+          <td><code>GET /api/reports/exceptions</code><br/>Filter: <code>expiry_days</code> (default <code>14</code>)</td>
+          <td>Evaluates 3 live operational risks: (a) active goods where unexpired <code>ACTIVE</code> batch stock &le; <code>min_reorder_threshold</code>, (b) active batches with <code>qty_available &gt; 0</code> expiring between <code>CURRENT_DATE</code> and <code>CURRENT_DATE + expiry_days</code>, and (c) active municipalities whose <code>POSTED</code> units received fall below <code>min_relief_quota</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
